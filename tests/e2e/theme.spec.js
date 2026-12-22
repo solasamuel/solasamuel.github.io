@@ -1,0 +1,42 @@
+import { expect, test } from "@playwright/test";
+import { THEMES, useTheme } from "./pages.js";
+
+const button = (page) => page.locator("[data-theme-toggle]");
+
+for (const theme of THEMES) {
+  test(`applies ${theme.name} before the first paint and labels the button`, async ({ page }) => {
+    await useTheme(page, theme);
+    // Record the page background as soon as the document is parsed.
+    await page.addInitScript(() =>
+      document.addEventListener("DOMContentLoaded", () => {
+        window.__earlyBg = getComputedStyle(document.body).backgroundColor;
+      }),
+    );
+    await page.goto("/");
+    expect(await page.evaluate(() => window.__earlyBg)).toBe(theme.bg);
+    const effective = theme.stored ?? theme.scheme;
+    await expect(button(page)).toHaveText(`theme: ${effective}`);
+    await expect(button(page)).toBeVisible();
+  });
+}
+
+test("the button switches theme and the choice survives a reload", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await button(page).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(14, 21, 25)");
+  await expect(button(page)).toHaveText("theme: dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await button(page).click();
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(246, 248, 249)");
+});
+
+test("the button can be used from the keyboard", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await button(page).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
