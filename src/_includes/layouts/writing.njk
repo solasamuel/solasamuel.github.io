@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+---
+{%- from "components/post-item.njk" import postItem -%}
+{%- from "components/empty-state.njk" import emptyState -%}
+{%- set all = collections.posts | newestFirst -%}
+{%- set shown = collections.posts | newestFirst(filterKey) -%}
+<main id="main" class="wrap page">
+<h1 class="title">Writing</h1>
+<p class="page-intro">Benchmarks, engineering notes and research results, newest first. Each piece states what it shows and what it does not.</p>
+<nav class="filters" aria-label="Filter by pillar">
+<a class="filter" href="/writing/"{% if not filterKey %} aria-current="page"{% endif %}><span class="filter__label">All</span>
+<span class="filter__count">{{ all.length }}</span></a>
+{%- for p in site.pillars %}
+<a class="filter" href="/writing/{{ p.key }}/"{% if filterKey == p.key %} aria-current="page"{% endif %}><span class="filter__label">{{ p.short }}</span>
+<span class="filter__count">{{ (all | newestFirst(p.key)).length }}</span></a>
+{%- endfor %}
+</nav>
+{%- if shown.length %}
+<ol class="post-list">
+{%- for post in shown %}{{ postItem(post, site.pillars) }}{% endfor %}
+</ol>
+{%- else %}
+{{ emptyState("Nothing published in this pillar yet." if filterKey else "No pieces published yet.", "Pieces will be listed here, newest first.") }}
+{%- endif %}
+<p class="list-count">{{ shown.length | plural("piece", "pieces") }} · <a href="/feed.xml">RSS feed</a></p>
+</main>

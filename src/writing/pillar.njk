@@ -1,0 +1,13 @@
+---
+layout: layouts/writing.njk
+description: Benchmarks, engineering notes and research results, newest first.
+pagination:
+  data: site.pillars
+  size: 1
+  alias: pillar
+  addAllPagesToCollections: true
+permalink: "/writing/{{ pillar.key }}/"
+eleventyComputed:
+  title: "Writing: {{ pillar.short }}"
+  filterKey: "{{ pillar.key }}"
+---

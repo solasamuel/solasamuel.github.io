@@ -118,6 +118,20 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dateShort", (d) => DAY_MONTH.format(new Date(d)));
   eleventyConfig.addFilter("dateIso", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("year", (d) => new Date(d).getUTCFullYear());
+  eleventyConfig.addFilter("dateRfc822", (d) => new Date(d).toUTCString());
+
+  // Root-relative links and images made absolute, for feed readers.
+  eleventyConfig.addFilter("absoluteLinks", (html, base) =>
+    String(html).replace(/\b(href|src)="\/(?!\/)/g, `$1="${base}/`),
+  );
+
+  // "1 piece", "2 pieces".
+  eleventyConfig.addFilter("plural", (n, one, many) => `${n} ${n === 1 ? one : many}`);
+
+  // Published posts, newest first, optionally only one pillar's.
+  eleventyConfig.addFilter("newestFirst", (posts, pillar) =>
+    [...(posts ?? [])].reverse().filter((p) => !pillar || p.data.pillar === pillar),
+  );
   eleventyConfig.addFilter("readingMinutes", (html) => readingMinutes(html));
 
   // The first item in a list whose `attr` equals `value`.
