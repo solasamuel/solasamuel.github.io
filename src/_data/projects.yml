@@ -1,0 +1,132 @@
+# Projects for the Work page and Home, copied from the design. Grouped as
+# instruments, other open-source projects, and contributions. `home` holds the
+# shorter wording Home uses; `also` places a project in Home's "Also built"
+# list, in `order`. Unknown links are placeholders listed in PLACEHOLDERS.md.
+
+instruments:
+  - id: rag-pipeline-inspector
+    name: RAG Pipeline Inspector
+    status: MIT · release 0.1.0
+    does: >-
+      Shows what a RAG pipeline retrieved, the exact prompt built, and which
+      chunk each sentence of the answer came from. About 17,000 lines, 177 test
+      cases; searches 10,000 vectors of 1,024 dimensions in 15 ms at the 95th
+      percentile.
+    decision: >-
+      Retrieved text is treated as untrusted. Injection content is displayed
+      and never acted on, and the tool listens on the local machine only by
+      default. Accessibility is checked to WCAG 2.2 AAA.
+    stack: TypeScript · React · Hono · Vitest · Playwright
+    link:
+      label: github.com/solasamuel/rag-pipeline-inspector
+      url: https://github.com/solasamuel/rag-pipeline-inspector
+    cite: "Samuel, S. RAG Pipeline Inspector, version 0.1.0. doi:[TO BE ISSUED]"
+    home:
+      meta: TypeScript · MIT · 0.1.0
+      summary: >-
+        Shows what a RAG pipeline retrieved, the exact prompt built, and which
+        chunk each sentence of the answer came from.
+
+  - id: llmtap
+    name: llmtap
+    status: Release pending
+    does: >-
+      Records LLM traffic through a local proxy, replays it against changed
+      prompts or models, and uses a judge as a regression gate for CI.
+    decision: >-
+      Redaction is enforced by type: only a redacted value can be saved, so the
+      unredacted path does not compile. A judge that fails is an error, never a
+      pass.
+    stack: Go · SQLite
+    link:
+      label: Repository link on release
+    cite: Citation available on release.
+    home:
+      meta: Go · release pending
+      summary: >-
+        Records LLM traffic, replays it against changed prompts or models, and
+        uses a judge as a regression gate for CI.
+
+other:
+  - id: claude-query
+    name: claude-query
+    meta: TypeScript · published to npm · 170+ tests
+    what: Plain-English queries over PostgreSQL, CSV, JSON, Notion and Airtable.
+    how: >-
+      Every generated query is parsed and rejected unless it is a single
+      SELECT. A schema-only mode sends no rows.
+    link:
+      label: "npm: claude-query"
+      url: "[link to be supplied]"
+    also:
+      order: 1
+      summary: >-
+        Plain-English queries over PostgreSQL, CSV, JSON, Notion and Airtable.
+        A SQL parser rejects anything that is not a single SELECT.
+      meta: TypeScript · npm
+
+  - id: blaze
+    name: blaze
+    meta: Go
+    what: A concurrent HTTP load tester reporting p50, p95 and p99 latency.
+    how: A worker pool with every concurrent path verified under the race detector.
+    link:
+      label: github.com/solasamuel/blaze
+      url: https://github.com/solasamuel/blaze
+    also:
+      order: 2
+      summary: >-
+        A concurrent HTTP load tester reporting p50, p95 and p99 latency,
+        verified under the race detector.
+      meta: Go
+
+  - id: carbonstamp
+    name: CarbonStamp
+    meta: TypeScript · React · D3
+    what: A browser extension estimating per-page carbon emissions.
+    how: Runs entirely client-side, with no backend to send browsing history to.
+    link:
+      label: "[link to be supplied]"
+      url: "[link to be supplied]"
+    also:
+      order: 3
+      summary: A browser extension estimating per-page carbon emissions entirely client-side.
+      meta: TypeScript
+
+  - id: gitbrief-debugbuddy
+    name: GitBrief and DebugBuddy
+    meta: TypeScript · React
+    what: A pull-request explainer and a DevTools error explainer.
+    how: Large diffs are segmented so file-level context survives.
+    link:
+      label: "[link to be supplied]"
+      url: "[link to be supplied]"
+
+contributions:
+  - id: n8n-anthropic-node
+    name: n8n, Anthropic node
+    meta: TypeScript
+    what: Fixed a regression affecting adaptive thinking.
+    how: Traced to a deprecated request format; the fix keeps older configurations working.
+    link:
+      label: "Issue #28635"
+      url: "[link to be supplied]"
+    also:
+      order: 4
+      summary: Fixed a regression affecting adaptive thinking (issue #28635).
+      meta: Contribution
+
+  - id: hono-middleware
+    name: Hono middleware
+    meta: TypeScript
+    what: Stripe webhook signature verification.
+    how: Uses Web Crypto so it runs on edge runtimes as well as Node.
+    link:
+      label: "Pull request #1888"
+      url: "[link to be supplied]"
+    also:
+      order: 5
+      summary: >-
+        Stripe webhook signature verification for edge runtimes via Web Crypto
+        (pull request #1888).
+      meta: Pull request

@@ -1,0 +1,10 @@
+{#- A one-line project row, linking to its entry on the Work page. -#}
+{% macro alsoRow(project) %}
+<li>
+<a class="also-row" href="/work/#{{ project.id }}">
+<span class="also-row__name">{{ project.name }}</span>
+<span class="also-row__summary">{{ project.also.summary }}</span>
+<span class="also-row__meta">{{ project.also.meta }}</span>
+</a>
+</li>
+{% endmacro %}

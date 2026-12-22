@@ -1,0 +1,11 @@
+{#- Invitation to get in touch, with email, GitHub and LinkedIn. -#}
+{% macro contactStrip(site) %}
+<section class="contact-strip" aria-label="Contact">
+<p class="contact-strip__text">Open to collaboration, review and speaking.</p>
+<p class="contact-strip__links">
+<a href="mailto:{{ site.email }}">{{ site.email }}</a>
+<a href="{{ site.links.github.url }}">{{ site.links.github.label }}</a>
+<a href="{{ site.links.linkedin.url }}">LinkedIn</a>
+</p>
+</section>
+{% endmacro %}

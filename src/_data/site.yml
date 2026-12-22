@@ -1,0 +1,53 @@
+# Site-wide details. Anything unknown stays as a bracketed placeholder and
+# is listed in PLACEHOLDERS.md.
+title: Sola Samuel, independent research
+byline: Sola Samuel, independent research
+location: United Kingdom
+url: https://solasamuel.github.io
+description: >-
+  I measure how AI assistants that read your private data can be turned
+  against you, and I build the open tools to test it.
+
+email: "[email to be supplied]"
+
+links:
+  github:
+    url: https://github.com/solasamuel
+    label: github.com/solasamuel
+  linkedin:
+    url: https://www.linkedin.com/in/sola-samuel-15a12918a
+    label: linkedin.com/in/sola-samuel-15a12918a
+
+nav:
+  - { label: Writing, url: /writing/ }
+  - { label: Research log, url: /log/ }
+  - { label: Research, url: /research/ }
+  - { label: Work, url: /work/ }
+  - { label: Talks, url: /talks/ }
+  - { label: About, url: /about/ }
+
+# The three pillars, in order. `key` is the post front-matter value and the
+# address /writing/<key>/.
+pillars:
+  - key: security
+    num: "01"
+    name: Agent security, measured
+    short: Agent security
+    summary: >-
+      Indirect prompt injection and data exfiltration in assistants that read
+      private data. Repeated trials, confidence intervals, null results
+      published.
+  - key: instruments
+    num: "02"
+    name: Instruments
+    short: Instruments
+    summary: >-
+      The open tools I build to test LLM systems: what was retrieved, what was
+      sent, what came back, and whether a change made it worse.
+  - key: private-ai
+    num: "03"
+    name: Private AI under real constraints
+    short: Private AI
+    summary: >-
+      JALINGO, a private multi-agent assistant on a damaged 2016 laptop with
+      8 GB of memory and no discrete GPU, with honest benchmarks.
