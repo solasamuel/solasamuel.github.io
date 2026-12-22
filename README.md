@@ -1,1 +1,95 @@
 # solasamuel.github.io
+
+Source for the personal site and research blog of Sola Samuel, independent
+research. It is a static site built with [Eleventy](https://www.11ty.dev/)
+from Nunjucks templates and Markdown, and published with GitHub Pages.
+
+The output is plain HTML and CSS. There is no server code, no client-side
+framework and no request to any other host when a page is viewed. Every page
+works with JavaScript turned off.
+
+## Requirements
+
+- Node.js 24 (see `.nvmrc`) and npm.
+- For the browser tests, Chromium for Playwright:
+  `npx playwright install chromium` (once).
+
+## Running it
+
+```sh
+npm ci              # install the pinned dependencies
+npm run dev         # build and serve at http://localhost:8080, rebuilding on change
+npm run build       # build to _site/ (drafts included, for previewing)
+npm run build:prod  # production build: drafts left out, fails on any placeholder
+npm test            # unit and build tests (Vitest)
+npm run test:e2e    # browser tests on the built site (Playwright, axe)
+npm run check       # build, then every test; this is what CI runs
+```
+
+## Layout
+
+```
+src/                  site source (Eleventy input)
+  _data/              site metadata, log entries, experiments, projects, talks (YAML)
+  _includes/          layouts and component macros
+  assets/             the one stylesheet, fonts, images
+  writing/posts/      one Markdown file per post
+lib/                  small modules used by the build, unit-tested
+scripts/              build and test helpers
+tests/                unit/, build/ (Vitest) and e2e/ (Playwright)
+design/               the visual design reference; never built or published
+```
+
+## Adding a post
+
+Create `src/writing/posts/<slug>.md`. The slug becomes the address
+`/writing/<slug>/`. Every field below except the optional ones is required;
+the build stops with a message naming any that are missing or invalid.
+
+```yaml
+---
+title: The headline
+standfirst: One or two sentences under the headline.
+date: 2027-01-09          # first published
+updated: 2027-01-09       # last meaningful change
+pillar: private-ai        # security | instruments | private-ai
+format: benchmark         # benchmark | engineering | research | talk
+shows: One sentence on what the evidence supports.
+does_not_show: One sentence on what a reader must not conclude.
+limitations: A short paragraph.
+# optional
+doi: 10.5281/zenodo.0000000   # leave out and the cite block is omitted
+corrections:
+  - date: 2027-02-01
+    note: What was wrong, and what it now says.
+chart: speeds             # name of a data table in this post to draw as a chart
+draft: true               # built for preview, left out of production
+---
+```
+
+Reading time is worked out from the text. Write the body in Markdown below
+the front matter.
+
+## Adding a research log entry
+
+Log entries live in one file per year, `src/_data/log/<year>.yml`, newest
+first. Add an entry to the top of the current year's file:
+
+```yaml
+- date: 2026-12-22
+  text: What was done and observed.
+  tag: benchmark
+```
+
+A new year needs a new file; its page `/log/<year>/` appears on the next
+build. Entries are not edited afterwards. Correct a mistake in a later entry.
+
+## Placeholders
+
+Anything not yet known is written as bracketed text, for example
+`[email to be supplied]`, and listed in `PLACEHOLDERS.md`. A production build
+fails while a placeholder remains on a published page.
+
+## Licence
+
+Code: MIT, see `LICENSE`. Content: all rights reserved, see `CONTENT.md`.
