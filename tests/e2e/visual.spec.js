@@ -6,6 +6,8 @@ import { WIDTHS, useTheme } from "./pages.js";
 
 const SHOTS = [
   { path: "/", name: "home" },
+  { path: "/writing/", name: "writing" },
+  { path: "/writing/security/", name: "writing-empty" },
   { path: "/writing/integrated-gpu-prompt-speed/", name: "post" },
 ];
 

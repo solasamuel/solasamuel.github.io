@@ -157,6 +157,11 @@ h1, h2, h3 {
   padding-block: max(0px, calc((var(--target) - 1lh) / 2));
 }
 
+/* A target that keeps its 44px hit area without moving the text around it. */
+.target--flush {
+  margin-block: calc(-1 * max(0px, calc((var(--target) - 1lh) / 2)));
+}
+
 /* Type roles */
 .display {
   font-size: clamp(30px, 4.2cqw, 48px);
@@ -389,6 +394,27 @@ html:not(.js) .theme-toggle {
   margin-top: 8px;
   padding-top: 4px;
   border-top: 1px solid var(--line);
+}
+
+
+
+/* Section pages (Writing and later pages) */
+.page {
+  padding-block: 56px 64px;
+}
+
+.page-intro {
+  margin: 16px 0 0;
+  max-width: var(--reading);
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.list-count {
+  margin: 20px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
 }
 
 
@@ -1136,6 +1162,121 @@ html:not(.js) .theme-toggle {
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+
+/* Pillar filter */
+.filters {
+  margin: 36px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target);
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.filter:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.filter[aria-current] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.filter__count {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* Post list item */
+.post-list {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.post-item__meta {
+  flex: 0 0 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.post-item__meta .chip {
+  color: var(--ink);
+}
+
+.post-item__body {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.post-item h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.post-item__claim {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.post-item__pillar {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Empty state */
+.empty-state {
+  margin: 32px 0 0;
+  padding: 28px;
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius-card);
+}
+
+.empty-state__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.empty-state__note {
+  margin: 8px 0 0;
+  font-size: 17px;
   color: var(--muted);
 }
 

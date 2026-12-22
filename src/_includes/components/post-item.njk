@@ -1,0 +1,14 @@
+{#- One post in a list: date and format, title, its one-line claim, pillar. -#}
+{% macro postItem(post, pillars) %}
+<li class="post-item">
+<div class="post-item__meta">
+<time datetime="{{ post.data.date | dateIso }}">{{ post.data.date | dateDisplay }}</time>
+<span class="chip">{{ post.data.format }}</span>
+</div>
+<div class="post-item__body">
+<h2><a class="target target--flush" href="{{ post.url }}">{{ post.data.title }}</a></h2>
+<p class="post-item__claim">{{ post.data.shows }}</p>
+<p class="post-item__pillar">{{ (pillars | findBy("key", post.data.pillar)).short }}</p>
+</div>
+</li>
+{% endmacro %}

@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ site.title }}</title>
+<link>{{ site.url }}/writing/</link>
+<description>{{ site.description }}</description>
+<language>en-gb</language>
+<lastBuildDate>{{ build.date | dateRfc822 }}</lastBuildDate>
+<atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+{%- for post in collections.posts | newestFirst %}
+{%- set url = site.url + post.url %}
+<item>
+<title>{{ post.data.title }}</title>
+<link>{{ url }}</link>
+<guid isPermaLink="true">{{ url }}</guid>
+<pubDate>{{ post.data.date | dateRfc822 }}</pubDate>
+<description>{{ ("<p>" + (post.data.standfirst | escape) + "</p>" + post.content) | absoluteLinks(site.url) }}</description>
+</item>
+{%- endfor %}
+</channel>
+</rss>
