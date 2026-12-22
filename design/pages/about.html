@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>about · design reference</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+body{margin:0}
+.t-light{--bg:#F6F8F9;--panel:#FFFFFF;--ink:#0F1A20;--muted:#3A4A52;--line:#B8C4CA;--accent:#0B5563;--soft:#EEF2F4;--code:#0F1A20;--codeink:#F6F8F9}
+.t-dark{--bg:#0E1519;--panel:#162027;--ink:#E8EEF1;--muted:#A9B8C0;--line:#33434C;--accent:#7FD1DE;--soft:#1B2830;--code:#070B0D;--codeink:#E8EEF1}
+.t-light a,.t-dark a{color:var(--accent);text-underline-offset:3px}
+.t-light a:hover,.t-dark a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tb{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.tb tbody tr:last-child td,.tb tbody tr:last-child th{border-bottom:0}
+@container (max-width: 700px){.rail{order:2}}
+</style>
+</head>
+<body>
+<div class="t-light" style="container-type: inline-size; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.65">
+<a href="#main" style="position: absolute; left: -9999px">Skip to content</a>
+<header style="border-bottom: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between">
+<a href="home.html" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 12px 0">sola samuel<span style="color: var(--accent)"> / independent research</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; font-weight: 500; align-items: center">
+<a href="writing.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Writing</a>
+<a href="log.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research log</a>
+<a href="research.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research</a>
+<a href="work.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Work</a>
+<a href="talks.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Talks</a>
+<a href="about.html" aria-current="page" style="color: var(--ink); padding: 12px 0; text-decoration-thickness: 2px">About</a>
+<button type="button" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; min-height: 44px; padding: 0 14px; background: var(--ink); color: var(--bg); border: 0; border-radius: 4px; cursor: pointer">theme: light</button>
+</nav>
+</div>
+</header>
+<main id="main" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-wrap: wrap; gap: 48px 72px">
+<div style="flex: 999 1 520px; min-width: 0; max-width: 720px">
+<h1 style="margin: 0; font-size: clamp(30px, 3.4cqw, 44px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">About</h1>
+<p style="margin: 24px 0 0; font-size: 20px; line-height: 1.55">I am a software engineer and an independent AI security researcher, based in the United Kingdom.</p>
+<p style="margin: 18px 0 0">I have worked as a full-stack engineer since 2021. My day job is building decision-support tools, geospatial platforms and scientific models for an environmental consultancy, often turning models from published research into working software. That work taught me to distrust a result until the method is written down.</p>
+<p style="margin: 18px 0 0">In my own time I study how AI assistants that read private data can be manipulated through that data, and I build open tools to measure it. I studied Computer Science at the University of Birmingham, where my dissertation was on predictive analysis with machine-learning models.</p>
+<h2 style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">How I work</h2>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li>I test only my own systems, with synthetic data.</li>
+<li>I report flaws in other people's software privately before I write about them.</li>
+<li>I publish the method, the numbers and the limits, including results that did not go my way.</li>
+<li>I correct errors in place, with a date.</li>
+</ul>
+<h2 style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Open to</h2>
+<p style="margin: 0">Collaboration on agent-security research, review of drafts and tools, and speaking at meetups and conferences.</p>
+</div>
+<aside aria-label="Contact and skills" style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 22px; background: var(--panel); border: 1px solid var(--ink); border-radius: 6px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px">Contact</div>
+<p style="margin: 0; display: flex; flex-direction: column; font-family: 'JetBrains Mono', monospace; font-size: 14px"><a href="mailto:[EMAIL TO BE SUPPLIED]" style="padding: 12px 0">[email to be supplied]</a><a href="#" style="padding: 12px 0">github.com/solasamuel</a><a href="#" style="padding: 12px 0">linkedin.com/in/sola-samuel-15a12918a</a></p>
+</div>
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px">Tools I use most</div>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: 0 0 130px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); padding-top: 3px">Languages</span><span style="flex: 1 1 200px; font-size: 16px">Go, TypeScript, Python, C#/.NET, SQL</span></div><div style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: 0 0 130px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); padding-top: 3px">Web</span><span style="flex: 1 1 200px; font-size: 16px">React, Node.js, ASP.NET Core</span></div><div style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: 0 0 130px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); padding-top: 3px">Data</span><span style="flex: 1 1 200px; font-size: 16px">PostgreSQL, SQLite</span></div><div style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: 0 0 130px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); padding-top: 3px">Infrastructure</span><span style="flex: 1 1 200px; font-size: 16px">Docker, Kubernetes, Azure, GitHub Actions</span></div>
+</div>
+</aside>
+</main>
+<footer style="border-top: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">
+<span>Sola Samuel, independent research · United Kingdom · Site last updated 22 Dec 2026</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 22px"><a href="#" style="padding: 12px 0">RSS</a><a href="disclosure.html" style="padding: 12px 0">Disclosure policy</a><a href="disclosure.html" style="padding: 12px 0">Corrections</a><a href="#" style="padding: 12px 0">GitHub</a><a href="#" style="padding: 12px 0">LinkedIn</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

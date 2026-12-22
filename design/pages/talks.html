@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>talks · design reference</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+body{margin:0}
+.t-light{--bg:#F6F8F9;--panel:#FFFFFF;--ink:#0F1A20;--muted:#3A4A52;--line:#B8C4CA;--accent:#0B5563;--soft:#EEF2F4;--code:#0F1A20;--codeink:#F6F8F9}
+.t-dark{--bg:#0E1519;--panel:#162027;--ink:#E8EEF1;--muted:#A9B8C0;--line:#33434C;--accent:#7FD1DE;--soft:#1B2830;--code:#070B0D;--codeink:#E8EEF1}
+.t-light a,.t-dark a{color:var(--accent);text-underline-offset:3px}
+.t-light a:hover,.t-dark a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tb{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.tb tbody tr:last-child td,.tb tbody tr:last-child th{border-bottom:0}
+@container (max-width: 700px){.rail{order:2}}
+</style>
+</head>
+<body>
+<div class="t-light" style="container-type: inline-size; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.65">
+<a href="#main" style="position: absolute; left: -9999px">Skip to content</a>
+<header style="border-bottom: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between">
+<a href="home.html" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 12px 0">sola samuel<span style="color: var(--accent)"> / independent research</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; font-weight: 500; align-items: center">
+<a href="writing.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Writing</a>
+<a href="log.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research log</a>
+<a href="research.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research</a>
+<a href="work.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Work</a>
+<a href="talks.html" aria-current="page" style="color: var(--ink); padding: 12px 0; text-decoration-thickness: 2px">Talks</a>
+<a href="about.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">About</a>
+<button type="button" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; min-height: 44px; padding: 0 14px; background: var(--ink); color: var(--bg); border: 0; border-radius: 4px; cursor: pointer">theme: light</button>
+</nav>
+</div>
+</header>
+<main id="main" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 64px">
+<div style="max-width: 860px">
+<h1 style="margin: 0; font-size: clamp(30px, 3.4cqw, 44px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">Talks</h1>
+<h2 style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Upcoming</h2>
+<div style="padding: 28px; border: 1px dashed var(--muted); border-radius: 6px">
+<p style="margin: 0; font-size: 18px; font-weight: 600">No public talks yet.</p>
+<p style="margin: 8px 0 0; font-size: 17px; color: var(--muted)">Talks will be listed here with the date, the event, slides and a link to the recording.</p>
+</div>
+<h2 style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">I can speak about</h2>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li>Testing a RAG pipeline before someone else does</li>
+<li>Regression-testing prompts against recorded traffic</li>
+<li>Running a private AI assistant on old hardware, and what it costs</li>
+</ul>
+<p style="margin: 28px 0 0">To invite me, use the contact details on the <a href="about.html">About page</a>.</p>
+</div>
+</main>
+<footer style="border-top: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">
+<span>Sola Samuel, independent research · United Kingdom · Site last updated 22 Dec 2026</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 22px"><a href="#" style="padding: 12px 0">RSS</a><a href="disclosure.html" style="padding: 12px 0">Disclosure policy</a><a href="disclosure.html" style="padding: 12px 0">Corrections</a><a href="#" style="padding: 12px 0">GitHub</a><a href="#" style="padding: 12px 0">LinkedIn</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

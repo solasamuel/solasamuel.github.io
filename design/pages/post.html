@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>post · design reference</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+body{margin:0}
+.t-light{--bg:#F6F8F9;--panel:#FFFFFF;--ink:#0F1A20;--muted:#3A4A52;--line:#B8C4CA;--accent:#0B5563;--soft:#EEF2F4;--code:#0F1A20;--codeink:#F6F8F9}
+.t-dark{--bg:#0E1519;--panel:#162027;--ink:#E8EEF1;--muted:#A9B8C0;--line:#33434C;--accent:#7FD1DE;--soft:#1B2830;--code:#070B0D;--codeink:#E8EEF1}
+.t-light a,.t-dark a{color:var(--accent);text-underline-offset:3px}
+.t-light a:hover,.t-dark a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tb{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.tb tbody tr:last-child td,.tb tbody tr:last-child th{border-bottom:0}
+@container (max-width: 700px){.rail{order:2}}
+</style>
+</head>
+<body>
+<div class="t-light" style="container-type: inline-size; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.65">
+<a href="#main" style="position: absolute; left: -9999px">Skip to content</a>
+<header style="border-bottom: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between">
+<a href="home.html" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 12px 0">sola samuel<span style="color: var(--accent)"> / independent research</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; font-weight: 500; align-items: center">
+<a href="writing.html" aria-current="page" style="color: var(--ink); padding: 12px 0; text-decoration-thickness: 2px">Writing</a>
+<a href="log.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research log</a>
+<a href="research.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research</a>
+<a href="work.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Work</a>
+<a href="talks.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Talks</a>
+<a href="about.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">About</a>
+<button type="button" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; min-height: 44px; padding: 0 14px; background: var(--ink); color: var(--bg); border: 0; border-radius: 4px; cursor: pointer">theme: light</button>
+</nav>
+</div>
+</header>
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<aside class="rail" aria-label="About this post" style="flex: 1 1 220px; max-width: 260px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 20px">
+<div><div style="color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em">Pillar</div><a href="writing.html">Private AI under real constraints</a></div>
+<div><div style="color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em">Format</div><span style="display: inline-block; margin-top: 4px; padding: 3px 10px; border: 1px solid var(--ink); border-radius: 999px">benchmark</span></div>
+<div><div style="color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em">Published</div>9 Jan 2027 (placeholder)</div>
+<div><div style="color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em">Last updated</div>9 Jan 2027</div>
+<div><div style="color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em">Reading time</div>6 min</div>
+<nav aria-label="On this page" style="padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px">
+<div style="color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px">On this page</div>
+<a href="#b-limits" style="padding: 8px 0">Two limits, not one</a>
+<a href="#b-measure" style="padding: 8px 0">The measurement</a>
+<a href="#b-check" style="padding: 8px 0">Check it on your machine</a>
+<a href="#b-refs" style="padding: 8px 0">References</a>
+</nav>
+</aside>
+<main id="main" style="flex: 999 1 560px; min-width: 0; max-width: 720px">
+<h1 style="margin: 0; font-size: clamp(30px, 3.4cqw, 44px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">A 2016 integrated GPU reads prompts six times faster than its CPU</h1>
+<p style="margin: 24px 0 0; font-size: 21px; line-height: 1.5; color: var(--muted)">On a nine-year-old laptop, moving llama.cpp's prompt processing from the CPU to the built-in Radeon graphics through Vulkan took it from about 6.5 to about 40 tokens a second. Generation barely moved. Here is why, and how to check it on your own machine.</p>
+<p style="margin: 20px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">Sola Samuel, independent research</p>
+
+<section aria-label="Scope of this result" style="margin: 40px 0 0; background: var(--panel); border: 1px solid var(--ink); border-radius: 6px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 18px 22px; border-bottom: 1px solid var(--line); align-items: flex-start">
+<h2 style="margin: 2px 0 0; flex: 0 0 132px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent)">✓ Shows</h2>
+<p style="margin: 0; flex: 1 1 240px; font-size: 17px; line-height: 1.5">Prompt reading is limited by arithmetic, which the graphics chip has more of.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 18px 22px; align-items: flex-start; background: var(--soft)">
+<h2 style="margin: 2px 0 0; flex: 0 0 132px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink)">✕ Does not show</h2>
+<p style="margin: 0; flex: 1 1 240px; font-size: 17px; line-height: 1.5">Anything about other hardware, other models, or stability over long runs.</p>
+</div>
+</section>
+
+<h2 id="b-limits" style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Two limits, not one</h2>
+<p style="margin: 0 0 18px">A language model does two different jobs in every reply. First it reads the prompt, working through every token it has been given. Then it writes, one token at a time. On a small machine these two jobs run into different walls.</p>
+<p style="margin: 0 0 18px">Reading is arithmetic: many tokens are processed together, so the speed depends on how much calculation the processor can do. Writing is dominated by fetching the model's weights from memory for each new token, so the speed depends on how fast memory can deliver them. The laptop's graphics chip can calculate far more than its processor, but it shares the same memory.</p>
+
+<h2 id="b-measure" style="margin: 48px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">The measurement</h2>
+<p style="margin: 0 0 20px">Model: Qwen3.5-4B at Q4_K_M. Memory: one 8 GB DDR4-1866 module, single channel. Both builds are llama.cpp from the same source.</p>
+<div style="background: var(--panel); border: 1px solid var(--ink); border-radius: 6px; overflow-x: auto">
+<table class="tb" style="font-size: 16px">
+<thead><tr>
+<th scope="col" style="width: 40%; text-align: left; padding: 12px 18px; background: var(--ink); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase">Configuration</th>
+<th scope="col" style="width: 30%; text-align: right; padding: 12px 18px; background: var(--ink); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase">Prompt tok/s</th>
+<th scope="col" style="width: 30%; text-align: right; padding: 12px 18px; background: var(--ink); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase">Generation tok/s</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 500">CPU, 3 threads</th>
+<td style="text-align: right; padding: 14px 18px; border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace">~6.5</td>
+<td style="text-align: right; padding: 14px 18px; border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace">~2.5</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 18px; font-weight: 500">Vulkan, all layers</th>
+<td style="text-align: right; padding: 14px 18px; font-family: 'JetBrains Mono', monospace; font-weight: 500; color: var(--accent)">~40</td>
+<td style="text-align: right; padding: 14px 18px; font-family: 'JetBrains Mono', monospace">~3.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 10px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">TABLE 1 · AMD FX-9800P with Radeon R7 graphics</p>
+
+<figure style="margin: 32px 0 0; padding: 22px; background: var(--panel); border: 1px solid var(--ink); border-radius: 6px">
+<div role="img" aria-label="Bar chart. Prompt processing: CPU about 6.5 tokens per second, Vulkan about 40. Generation: CPU about 2.5, Vulkan about 3.0." style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="font-weight: 500">Prompt processing</div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 60px">CPU</span><div style="width: 13%; height: 24px; background: var(--panel); border: 2px solid var(--ink); box-sizing: border-box"></div><span>~6.5</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 60px">Vulkan</span><div style="width: 80%; height: 24px; background: var(--accent)"></div><span>~40</span></div>
+<div style="font-weight: 500; margin-top: 12px">Generation</div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 60px">CPU</span><div style="width: 5%; height: 24px; background: var(--panel); border: 2px solid var(--ink); box-sizing: border-box"></div><span>~2.5</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 60px">Vulkan</span><div style="width: 6%; height: 24px; background: var(--accent)"></div><span>~3.0</span></div>
+<div style="margin-left: 72px; padding-top: 8px; border-top: 1px solid var(--ink); color: var(--muted)">tokens per second (longer is faster)</div>
+</div>
+<figcaption style="margin: 14px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">FIGURE 1 · Same figures as Table 1. Reading speeds up about sixfold; writing hardly changes.</figcaption>
+</figure>
+
+<h2 id="b-check" style="margin: 48px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Check it on your machine</h2>
+<p style="margin: 0 0 18px">Build llama.cpp twice, once plain and once with Vulkan, then run the benchmark with each.</p>
+<div style="border-radius: 6px; overflow: hidden; border: 1px solid var(--ink)">
+<div style="padding: 8px 18px; background: var(--ink); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em">SHELL</div>
+<pre style="margin: 0; padding: 18px; background: var(--code); color: var(--codeink); font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; overflow-x: auto"><code>llama-bench -m model.gguf -t 2,4
+llama-bench -m model.gguf -ngl 99</code></pre>
+</div>
+
+<aside aria-label="Limitations" style="margin: 40px 0 0; padding: 18px 22px; background: var(--panel); border: 1px solid var(--ink); border-radius: 6px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: flex-start">
+<h2 style="margin: 2px 0 0; flex: 0 0 132px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">! Limitations</h2>
+<p style="margin: 0; flex: 1 1 240px; font-size: 17px; line-height: 1.5">One machine, one model, one quantisation. The figures are approximate and come from short benchmark runs. Nothing here tests whether the graphics driver stays stable over hours of use.</p>
+</aside>
+
+<section id="b-refs" aria-label="References" style="margin: 56px 0 0">
+<h2 style="margin: 0 0 12px; font-size: 20px; font-weight: 700">References</h2>
+<ol style="margin: 0; padding-left: 26px; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px">
+<li>llama.cpp, <a href="#">github.com/ggml-org/llama.cpp</a>.</li>
+<li>Hardware note for the test machine, <a href="#">[link to be supplied]</a>.</li>
+</ol>
+</section>
+
+<section aria-label="Cite this" style="margin: 40px 0 0; background: var(--panel); border: 1px solid var(--ink); border-radius: 6px; overflow: hidden">
+<h2 style="margin: 0; padding: 8px 18px; background: var(--soft); border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Cite this</h2>
+<p style="margin: 0; padding: 16px 18px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6">Samuel, S. (2027). A 2016 integrated GPU reads prompts six times faster than its CPU. doi:10.5281/zenodo.[TO BE ISSUED]</p>
+</section>
+
+<section aria-label="Corrections" style="margin: 16px 0 0; border: 1px dashed var(--muted); border-radius: 6px; overflow: hidden">
+<h2 style="margin: 0; padding: 8px 18px; border-bottom: 1px dashed var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Corrections · 0</h2>
+<p style="margin: 0; padding: 14px 18px; font-size: 16px; color: var(--muted)">None to date. Corrections are added here with the date and what changed. <a href="#">Corrections policy</a></p>
+</section>
+
+<nav aria-label="More writing" style="margin: 56px 0 0; display: flex; flex-wrap: wrap; gap: 16px; font-size: 16px">
+<a href="#" style="flex: 1 1 240px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-decoration: none"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.08em">← PREVIOUS</span>Which chunk did that sentence come from? Introducing RAG Pipeline Inspector</a>
+<a href="#" style="flex: 1 1 240px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; text-align: right"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.08em">NEXT →</span>Reviving a broken laptop as a home-lab server</a>
+</nav>
+</main>
+</div>
+
+
+
+<footer style="border-top: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">
+<span>Sola Samuel, independent research · United Kingdom · Site last updated 22 Dec 2026</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 22px"><a href="#" style="padding: 12px 0">RSS</a><a href="disclosure.html" style="padding: 12px 0">Disclosure policy</a><a href="disclosure.html" style="padding: 12px 0">Corrections</a><a href="#" style="padding: 12px 0">GitHub</a><a href="#" style="padding: 12px 0">LinkedIn</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>
