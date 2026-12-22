@@ -65,6 +65,16 @@ describe.each(Object.entries(BUILDS))("home page, %s build", (_mode, dir) => {
     expect(rows.map((r) => text(r.querySelector(".also-row__name")))).toEqual([
       "claude-query", "blaze", "CarbonStamp", "n8n, Anthropic node", "Hono middleware",
     ]);
+    expect(rows.map((r) => text(r.querySelector(".also-row__summary")))).toEqual([
+      "Plain-English queries over PostgreSQL, CSV, JSON, Notion and Airtable. A SQL parser rejects anything that is not a single SELECT.",
+      "A concurrent HTTP load tester reporting p50, p95 and p99 latency, verified under the race detector.",
+      "A browser extension estimating per-page carbon emissions entirely client-side.",
+      "Fixed a regression affecting adaptive thinking (issue #28635).",
+      "Stripe webhook signature verification for edge runtimes via Web Crypto (pull request #1888).",
+    ]);
+    expect(rows.map((r) => text(r.querySelector(".also-row__meta")))).toEqual([
+      "TypeScript · npm", "Go", "TypeScript", "Contribution", "Pull request",
+    ]);
     expect(text(section("also-h"))).toContain(
       "One idea runs through all of it: the model's instruction is a soft control, and a parser, a type or a gate is the real one.",
     );
