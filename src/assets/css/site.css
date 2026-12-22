@@ -157,6 +157,11 @@ h1, h2, h3 {
   padding-block: max(0px, calc((var(--target) - 1lh) / 2));
 }
 
+/* A target that keeps its 44px hit area without moving the text around it. */
+.target--flush {
+  margin-block: calc(-1 * max(0px, calc((var(--target) - 1lh) / 2)));
+}
+
 /* Type roles */
 .display {
   font-size: clamp(30px, 4.2cqw, 48px);
@@ -412,10 +417,6 @@ html:not(.js) .theme-toggle {
   color: var(--muted);
 }
 
-.list-count a {
-  display: inline-block;
-  padding-block: max(0px, calc((var(--target) - 1lh) / 2));
-}
 
 /* Post */
 .post-layout {

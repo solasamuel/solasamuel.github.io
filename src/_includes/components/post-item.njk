@@ -6,7 +6,7 @@
 <span class="chip">{{ post.data.format }}</span>
 </div>
 <div class="post-item__body">
-<h2><a class="target" href="{{ post.url }}">{{ post.data.title }}</a></h2>
+<h2><a class="target target--flush" href="{{ post.url }}">{{ post.data.title }}</a></h2>
 <p class="post-item__claim">{{ post.data.shows }}</p>
 <p class="post-item__pillar">{{ (pillars | findBy("key", post.data.pillar)).short }}</p>
 </div>

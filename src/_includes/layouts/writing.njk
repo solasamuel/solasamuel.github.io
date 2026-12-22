@@ -23,5 +23,5 @@ layout: layouts/base.njk
 {%- else %}
 {{ emptyState("Nothing published in this pillar yet." if filterKey else "No pieces published yet.", "Pieces will be listed here, newest first.") }}
 {%- endif %}
-<p class="list-count">{{ shown.length | plural("piece", "pieces") }} · <a href="/feed.xml">RSS feed</a></p>
+<p class="list-count">{{ shown.length | plural("piece", "pieces") }} · <a class="target target--flush" href="/feed.xml">RSS feed</a></p>
 </main>
