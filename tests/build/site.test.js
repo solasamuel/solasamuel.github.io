@@ -80,6 +80,19 @@ describe.each(Object.entries(BUILDS))("%s build", (_mode, dir) => {
       expect(scripts[0].innerHTML).toBe(HEAD_SCRIPT);
     });
 
+    it("runs the theme script before the stylesheet and any content loads", () => {
+      // Only the charset and viewport may come before it in <head>, so a
+      // stored theme is applied before anything can be drawn.
+      const head = doc.querySelector("head").childNodes.filter((n) => n.nodeType === 1);
+      const scriptAt = head.findIndex((n) => n.tagName === "SCRIPT");
+      expect(head.slice(0, scriptAt).map((n) => n.toString())).toEqual([
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+      ]);
+      const sheetAt = head.findIndex((n) => n.tagName === "LINK" && n.getAttribute("rel") === "stylesheet");
+      expect(sheetAt).toBeGreaterThan(scriptAt);
+    });
+
     it("uses only the one stylesheet, with no inline styles", () => {
       expect(doc.querySelectorAll("style")).toHaveLength(0);
       expect(src).not.toMatch(/\sstyle\s*=/i);

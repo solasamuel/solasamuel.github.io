@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 import { page, text } from "../support/html.js";
 import { BUILDS } from "./paths.js";
 
-const log2026 = yaml.load(readFileSync("src/_data/log/2026.yml", "utf8"));
+const log2026 = loadYaml(readFileSync("src/_data/log/2026.yml", "utf8"));
 
 describe.each(Object.entries(BUILDS))("home page, %s build", (_mode, dir) => {
   const doc = page(dir, "/");
