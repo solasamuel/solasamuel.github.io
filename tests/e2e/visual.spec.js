@@ -4,7 +4,10 @@
 import { expect, test } from "@playwright/test";
 import { WIDTHS, useTheme } from "./pages.js";
 
-const SHOTS = [{ path: "/", name: "home" }];
+const SHOTS = [
+  { path: "/", name: "home" },
+  { path: "/writing/integrated-gpu-prompt-speed/", name: "post" },
+];
 
 for (const { path, name } of SHOTS) {
   for (const width of WIDTHS) {

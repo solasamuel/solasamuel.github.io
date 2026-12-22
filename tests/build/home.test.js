@@ -40,8 +40,24 @@ describe.each(Object.entries(BUILDS))("home page, %s build", (_mode, dir) => {
     );
   });
 
-  it("omits Latest writing while no post is published", () => {
-    expect(section("latest-h")).toBeNull();
+  it("shows Latest writing only when a post is built: the draft in development, none in production", () => {
+    const latest = section("latest-h");
+    if (_mode === "production") {
+      expect(latest).toBeNull();
+      return;
+    }
+    const card = latest.querySelector("a.latest");
+    expect(card.getAttribute("href")).toBe("/writing/integrated-gpu-prompt-speed/");
+    expect(text(card.querySelector(".latest__title"))).toBe(
+      "A 2016 integrated GPU reads prompts six times faster than its CPU",
+    );
+    expect(text(card.querySelector(".latest__meta"))).toBe(
+      "benchmark 9 Jan 2027 · Private AI under real constraints",
+    );
+    expect(text(card.querySelector(".latest__standfirst"))).toBe(
+      "On a nine-year-old laptop, moving llama.cpp's prompt processing from the CPU to the built-in Radeon graphics through Vulkan took it from about 6.5 to about 40 tokens a second. Generation barely moved. Here is why, and how to check it on your own machine.",
+    );
+    expect(latest.querySelector('a[href="/writing/"]')).not.toBeNull();
   });
 
   it("shows the three newest log entries from the log data, with full dates", () => {
