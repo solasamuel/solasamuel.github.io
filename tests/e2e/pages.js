@@ -1,7 +1,9 @@
 // Every page the browser tests visit. Each step adds its pages here.
 export const POSTS = ["/writing/integrated-gpu-prompt-speed/"];
 
-export const PAGES = ["/", ...POSTS];
+export const WRITING = ["/writing/", "/writing/security/", "/writing/instruments/", "/writing/private-ai/"];
+
+export const PAGES = ["/", ...WRITING, ...POSTS];
 
 export const WIDTHS = [390, 1440];
 
