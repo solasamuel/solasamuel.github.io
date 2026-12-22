@@ -113,7 +113,7 @@ contributions:
       url: "[link to be supplied]"
     also:
       order: 4
-      summary: Fixed a regression affecting adaptive thinking (issue #28635).
+      summary: "Fixed a regression affecting adaptive thinking (issue #28635)."
       meta: Contribution
 
   - id: hono-middleware

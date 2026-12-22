@@ -259,6 +259,7 @@ h1, h2, h3 {
 
 .site-nav a {
   min-inline-size: var(--target);
+  text-align: center;
   padding: 12px 0;
   color: var(--ink);
   text-decoration: none;
@@ -322,6 +323,7 @@ html:not(.js) .theme-toggle {
 
 .site-footer__links a {
   min-inline-size: var(--target);
+  text-align: center;
   padding: 12px 0;
 }
 
