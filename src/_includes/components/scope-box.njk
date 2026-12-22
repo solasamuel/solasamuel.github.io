@@ -1,0 +1,13 @@
+{#- What a result shows, and what it does not show. -#}
+{% macro scopeBox(shows, doesNotShow) %}
+<section class="scope" aria-label="Scope of this result">
+<div class="scope__row scope__row--shows">
+<h2 class="label"><span aria-hidden="true">✓</span> Shows</h2>
+<p>{{ shows }}</p>
+</div>
+<div class="scope__row scope__row--not">
+<h2 class="label"><span aria-hidden="true">✕</span> Does not show</h2>
+<p>{{ doesNotShow }}</p>
+</div>
+</section>
+{% endmacro %}

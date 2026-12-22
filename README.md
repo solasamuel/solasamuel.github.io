@@ -68,7 +68,53 @@ draft: true               # built for preview, left out of production
 ```
 
 Reading time is worked out from the text. Write the body in Markdown below
-the front matter.
+the front matter. A closing `## References` section is placed after the
+limitations box, as the design shows.
+
+### Tables and charts
+
+Give a post's data as a named table in its front matter, then place it in
+the body with `{% datatable "speeds" %}`. Tables are numbered in the order
+the front matter lists them. To draw one as a bar chart, name it in
+`chart:`, add chart labels to the table, and put `{% chart %}` where the
+chart goes. The chart is drawn as SVG at build time; the table stays on the
+page beside it.
+
+```yaml
+chart: speeds
+tables:
+  speeds:
+    caption: AMD FX-9800P with Radeon R7 graphics
+    columns:
+      - { label: Configuration }
+      - { label: Prompt tok/s, numeric: true }
+      - { label: Generation tok/s, numeric: true }
+    rows:
+      - ["CPU, 3 threads", "~6.5", "~2.5"]
+      - ["Vulkan, all layers", "~40", "~3.0"]
+    highlight: [[1, 1]]          # row, column of a figure to emphasise
+    chart:
+      groups: [Prompt processing, Generation]   # one per numeric column
+      series: [CPU, Vulkan]                     # one per row
+      unit: tokens per second
+      axis: tokens per second (longer is faster)
+      caption: Same figures as Table 1.
+```
+
+### Code and untrusted text
+
+A fenced code block with a language (`` ```shell ``) gets the language bar.
+To show untrusted text, such as an attack payload, exactly as written and
+never rendered:
+
+```
+{% inert %}{% raw %}
+text shown as written, links and images disabled
+{% endraw %}{% endinert %}
+```
+
+Post bodies pass through Nunjucks before Markdown, so any `{{` or `{%` in a
+code block or payload must sit inside `{% raw %}…{% endraw %}`.
 
 ## Adding a research log entry
 

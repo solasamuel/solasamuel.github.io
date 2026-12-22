@@ -391,6 +391,105 @@ html:not(.js) .theme-toggle {
   border-top: 1px solid var(--line);
 }
 
+
+/* Post */
+.post-layout {
+  padding-block: 56px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+}
+
+.rail {
+  flex: 1 1 220px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* On a narrow page the rail follows the article. */
+@container (max-width: 700px) {
+  .rail {
+    order: 2;
+  }
+}
+
+.rail__label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rail__item .chip {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rail__toc {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.rail__toc .rail__label {
+  margin-bottom: 4px;
+}
+
+.rail__toc a {
+  padding-block: max(0px, calc((var(--target) - 1lh) / 2));
+}
+
+.post {
+  flex: 999 1 560px;
+  min-width: 0;
+  max-width: var(--reading);
+}
+
+.post .lead {
+  margin: 24px 0 0;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.post__byline {
+  margin: 20px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.prose h2 {
+  margin: 48px 0 14px;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.prose > h2:first-child {
+  margin-top: 56px;
+}
+
+.prose p {
+  margin: 0 0 18px;
+}
+
+.prose ol,
+.prose ul {
+  margin: 0 0 18px;
+  padding-left: 26px;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
 /* 5. Components ----------------------------------------------------------- */
 
 /* Format chip */
@@ -665,6 +764,379 @@ html:not(.js) .theme-toggle {
 
 .contact-strip__links a {
   padding: 12px 0;
+}
+
+
+/* Shows / does not show */
+.scope {
+  margin: 40px 0 0;
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.scope__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 18px 22px;
+  align-items: flex-start;
+}
+
+.scope__row--shows {
+  border-bottom: 1px solid var(--line);
+}
+
+.scope__row--not {
+  background: var(--soft);
+}
+
+.scope h2,
+.limitations h2 {
+  margin: 2px 0 0;
+  flex: 0 0 132px;
+  color: var(--ink);
+}
+
+.scope__row--shows h2 {
+  color: var(--accent);
+}
+
+.scope p,
+.limitations p {
+  margin: 0;
+  flex: 1 1 240px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Limitations callout */
+.limitations {
+  margin: 40px 0 0;
+  padding: 18px 22px;
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  align-items: flex-start;
+}
+
+/* Data table */
+.data-table {
+  margin: 0 0 18px;
+}
+
+.prose p + .data-table {
+  margin-top: 2px;
+}
+
+.data-table__scroll {
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+}
+
+.data-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 16px;
+}
+
+.data-table thead th {
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.data-table thead th:first-child {
+  width: 40%;
+}
+
+.data-table tbody th,
+.data-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+
+.data-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.data-table .num {
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.data-table td.key {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.data-table figcaption,
+.chart-frame figcaption {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Chart frame */
+.chart-frame {
+  margin: 32px 0 0;
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+}
+
+.chart-frame figcaption {
+  margin-top: 14px;
+}
+
+.chart {
+  display: block;
+  overflow: visible;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.chart text {
+  fill: var(--ink);
+}
+
+.chart .chart__group {
+  font-weight: 500;
+}
+
+.chart .chart__axis-label {
+  fill: var(--muted);
+}
+
+.chart__axis {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.chart__bar--0 {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.chart__bar--1 {
+  fill: var(--accent);
+}
+
+/* Code block */
+.code-block {
+  margin: 0 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.code-block__lang {
+  padding: 8px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 18px;
+  background: var(--code);
+  color: var(--codeink);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+/* Inert payload block */
+.inert {
+  margin: 0 0 18px;
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.inert figcaption {
+  padding: 8px 16px;
+  background: var(--soft);
+  border-bottom: 2px dashed var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.inert pre {
+  margin: 0;
+  padding: 16px;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Status label */
+.status {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* References */
+.references {
+  margin: 56px 0 0;
+}
+
+.references h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Inline padding grows each link's target to 44px without moving the lines:
+   an inline box is the font's own height (about 1.2em) plus its padding. */
+.references a {
+  padding-block: 13px;
+}
+
+.references ol {
+  margin: 0;
+  padding-left: 26px;
+  font-size: 16px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Cite block */
+.cite {
+  margin: 40px 0 0;
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.cite h2 {
+  margin: 0;
+  padding: 8px 18px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.cite p {
+  margin: 0;
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Corrections note */
+.corrections {
+  margin: 16px 0 0;
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.cite + .corrections {
+  margin-top: 16px;
+}
+
+.references + .corrections,
+.limitations + .corrections {
+  margin-top: 40px;
+}
+
+.corrections h2 {
+  margin: 0;
+  padding: 8px 18px;
+  border-bottom: 1px dashed var(--muted);
+  color: var(--ink);
+}
+
+.corrections p,
+.corrections__list {
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 16px;
+}
+
+.corrections p {
+  color: var(--muted);
+}
+
+.corrections__list {
+  list-style: none;
+  font-size: 15px;
+}
+
+.corrections__list time {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* Previous and next */
+.more-writing {
+  margin: 56px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 16px;
+}
+
+.more-writing__link {
+  flex: 1 1 240px;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+}
+
+.more-writing__link--next {
+  text-align: right;
+}
+
+.more-writing__label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* 6. Motion: none is used; this keeps it that way when reduced motion is asked for. */

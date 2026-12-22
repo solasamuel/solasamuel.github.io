@@ -1,5 +1,13 @@
+import { readFileSync } from "node:fs";
 import { load as loadYaml } from "js-yaml";
+import { renderChart } from "./lib/chart.js";
+import { renderInert, renderStatus, renderTable } from "./lib/components.js";
+import { escapeHtml } from "./lib/escape.js";
+import { validatePost } from "./lib/frontmatter.js";
 import { HEAD_SCRIPT } from "./lib/head-script.js";
+import { readingMinutes } from "./lib/reading-time.js";
+
+const PRODUCTION = process.env.ELEVENTY_ENV === "production";
 
 // Dates are calendar days, so they are formatted in UTC: a YAML date such as
 // 2026-12-22 is midnight UTC and must not shift to the day before.
@@ -7,19 +15,128 @@ const fmt = (options) => new Intl.DateTimeFormat("en-GB", { ...options, timeZone
 const DAY_MONTH_YEAR = fmt({ day: "numeric", month: "short", year: "numeric" });
 const DAY_MONTH = fmt({ day: "numeric", month: "short" });
 
+const isPost = (inputPath) => /\/writing\/posts\/[^/]+\.md$/.test(inputPath);
+
+// The post's own front matter, read from the file, so validation sees only
+// what the author wrote and not data inherited from the site.
+// js-yaml 5 reads YAML 1.2, which has no date type, so YYYY-MM-DD values in
+// the date fields are turned into dates here.
+function frontMatter(inputPath) {
+  const source = readFileSync(inputPath, "utf8");
+  const m = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const data = m ? (loadYaml(m[1]) ?? {}) : {};
+  const toDate = (v) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(`${v}T00:00:00Z`) : v);
+  for (const key of ["date", "updated"]) data[key] = toDate(data[key]);
+  if (Array.isArray(data.corrections)) {
+    for (const c of data.corrections) if (c && typeof c === "object") c.date = toDate(c.date);
+  }
+  for (const key of ["date", "updated"]) if (data[key] === undefined) delete data[key];
+  return data;
+}
+
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, "")
+    .replace(/&[a-z]+;|&#\d+;/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/[\s-]+/g, "-");
+
 export default function (eleventyConfig) {
   eleventyConfig.setServerOptions({ port: 8080 });
 
+  // Eleventy skips whatever .gitignore lists by default. The input is only
+  // src/, where nothing is ignored, and the fixture builds in the tests copy
+  // src/ under .cache/, which .gitignore does list; so it is turned off.
+  // node_modules and the output folder are still skipped by Eleventy itself.
+  eleventyConfig.setUseGitIgnore(false);
+
   eleventyConfig.addDataExtension("yml,yaml", (contents) => loadYaml(contents));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+
+  // Posts: the build stops on invalid front matter, drafts included, and
+  // drafts are left out of production builds entirely.
+  eleventyConfig.addPreprocessor("posts", "md", (data) => {
+    const inputPath = data.page.inputPath;
+    if (!isPost(inputPath)) return;
+    const errors = validatePost(frontMatter(inputPath));
+    if (errors.length) {
+      throw new Error(`Invalid front matter in ${inputPath}:\n  - ${errors.join("\n  - ")}`);
+    }
+    if (data.draft && PRODUCTION) return false;
+  });
+
+  eleventyConfig.addCollection("posts", (api) =>
+    api
+      .getAll()
+      .filter((item) => isPost(item.inputPath))
+      .sort((a, b) => a.date - b.date),
+  );
+
+  // Markdown: code fences get the language bar, and headings get ids so the
+  // post's "On this page" list can link to them.
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.renderer.rules.fence = (tokens, idx) => {
+      const token = tokens[idx];
+      const lang = token.info.trim().split(/\s+/)[0];
+      const bar = lang ? `<div class="code-block__lang">${escapeHtml(lang)}</div>` : "";
+      return `<div class="code-block">${bar}<pre tabindex="0"><code>${escapeHtml(token.content)}</code></pre></div>\n`;
+    };
+    const heading = md.renderer.rules.heading_open ?? ((t, i, o, e, self) => self.renderToken(t, i, o));
+    md.renderer.rules.heading_open = (tokens, idx, options, env, self) => {
+      const token = tokens[idx];
+      if (["h2", "h3"].includes(token.tag) && !token.attrGet("id")) {
+        const text = tokens[idx + 1].children.map((c) => c.content).join("");
+        token.attrSet("id", slugify(text));
+      }
+      return heading(tokens, idx, options, env, self);
+    };
+  });
 
   // The theme script is written into every page exactly as lib/head-script.js
   // has it, so the hash in the security policy always matches.
   eleventyConfig.addShortcode("headScript", () => HEAD_SCRIPT);
 
+  // Post components. `chart` draws the table the post's front matter names;
+  // `datatable` numbers tables in the order the front matter lists them.
+  eleventyConfig.addShortcode("datatable", function (name) {
+    const tables = this.ctx?.tables ?? {};
+    if (!tables[name]) throw new Error(`datatable: no table named "${name}" in ${this.page.inputPath}`);
+    return renderTable(tables[name], Object.keys(tables).indexOf(name) + 1);
+  });
+  eleventyConfig.addShortcode("chart", function () {
+    const name = this.ctx?.chart;
+    const table = this.ctx?.tables?.[name];
+    if (!table) throw new Error(`chart: front matter names no chart table in ${this.page.inputPath}`);
+    return renderChart(table);
+  });
+  eleventyConfig.addPairedShortcode("inert", (content) => renderInert(content));
+  eleventyConfig.addShortcode("status", (status) => renderStatus(status));
+
   eleventyConfig.addFilter("dateDisplay", (d) => DAY_MONTH_YEAR.format(new Date(d)));
   eleventyConfig.addFilter("dateShort", (d) => DAY_MONTH.format(new Date(d)));
   eleventyConfig.addFilter("dateIso", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("year", (d) => new Date(d).getUTCFullYear());
+  eleventyConfig.addFilter("readingMinutes", (html) => readingMinutes(html));
+
+  // The first item in a list whose `attr` equals `value`.
+  eleventyConfig.addFilter("findBy", (list, attr, value) => (list ?? []).find((x) => x[attr] === value));
+
+  // Headings of a rendered post, for its "On this page" list.
+  eleventyConfig.addFilter("toc", (html) =>
+    [...String(html).matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({
+      id: m[1],
+      text: m[2].replace(/<[^>]+>/g, "").trim(),
+    })),
+  );
+
+  // Splits a rendered post at a closing "References" heading, so the template
+  // can place the limitations box before the references, as the design does.
+  eleventyConfig.addFilter("splitReferences", (html) => {
+    const at = String(html).indexOf('<h2 id="references">');
+    return at < 0 ? [html, ""] : [html.slice(0, at), html.slice(at)];
+  });
 
   // All log entries, newest year first, each year's file order kept.
   eleventyConfig.addFilter("logEntries", (log) =>

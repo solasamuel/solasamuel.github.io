@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { PAGES, WIDTHS } from "./pages.js";
+import { PAGES, POSTS, WIDTHS } from "./pages.js";
 
 for (const path of PAGES) {
   for (const width of WIDTHS) {
@@ -23,5 +23,20 @@ for (const path of PAGES) {
     page.on("request", (r) => r.resourceType() === "font" && fonts.push(r.url()));
     await page.goto(path, { waitUntil: "networkidle" });
     expect(fonts.length).toBeLessThanOrEqual(4);
+  });
+}
+
+for (const path of POSTS) {
+  test(`${path} weighs under 200 KB, images excluded`, async ({ page }) => {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const bytes = await page.evaluate(() =>
+      performance
+        .getEntriesByType("navigation")
+        .concat(performance.getEntriesByType("resource"))
+        .filter((e) => e.initiatorType !== "img")
+        .reduce((sum, e) => sum + (e.transferSize || e.encodedBodySize), 0),
+    );
+    expect(bytes).toBeGreaterThan(0);
+    expect(bytes).toBeLessThan(200 * 1024);
   });
 }
