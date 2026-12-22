@@ -1,7 +1,9 @@
 # Projects for the Work page and Home, copied from the design. Grouped as
 # instruments, other open-source projects, and contributions. `home` holds the
 # shorter wording Home uses; `also` places a project in Home's "Also built"
-# list, in `order`. Unknown links are placeholders listed in PLACEHOLDERS.md.
+# list, in `order`. `links` replaces `link` where a project has several.
+# Unknown links are placeholders listed in PLACEHOLDERS.md. Contributions that
+# were not merged say so.
 
 instruments:
   - id: rag-pipeline-inspector
@@ -39,7 +41,8 @@ instruments:
       pass.
     stack: Go · SQLite
     link:
-      label: Repository link on release
+      label: github.com/solasamuel/llmtap
+      url: https://github.com/solasamuel/llmtap
     cite: Citation available on release.
     home:
       meta: Go · release pending
@@ -56,8 +59,8 @@ other:
       Every generated query is parsed and rejected unless it is a single
       SELECT. A schema-only mode sends no rows.
     link:
-      label: "npm: claude-query"
-      url: "[link to be supplied]"
+      label: github.com/solasamuel/claude-query-cli
+      url: https://github.com/solasamuel/claude-query-cli
     also:
       order: 1
       summary: >-
@@ -86,8 +89,8 @@ other:
     what: A browser extension estimating per-page carbon emissions.
     how: Runs entirely client-side, with no backend to send browsing history to.
     link:
-      label: "[link to be supplied]"
-      url: "[link to be supplied]"
+      label: github.com/solasamuel/carbonstamp
+      url: https://github.com/solasamuel/carbonstamp
     also:
       order: 3
       summary: A browser extension estimating per-page carbon emissions entirely client-side.
@@ -98,35 +101,40 @@ other:
     meta: TypeScript · React
     what: A pull-request explainer and a DevTools error explainer.
     how: Large diffs are segmented so file-level context survives.
-    link:
-      label: "[link to be supplied]"
-      url: "[link to be supplied]"
+    links:
+      - label: github.com/solasamuel/gitbrief
+        url: https://github.com/solasamuel/gitbrief
+      - label: github.com/solasamuel/debugbuddy
+        url: https://github.com/solasamuel/debugbuddy
 
 contributions:
   - id: n8n-anthropic-node
     name: n8n, Anthropic node
     meta: TypeScript
-    what: Fixed a regression affecting adaptive thinking.
-    how: Traced to a deprecated request format; the fix keeps older configurations working.
+    what: Proposed a fix for a regression affecting adaptive thinking (issue #28635).
+    how: >-
+      Traced to a deprecated request format; the proposed fix kept older
+      configurations working. Not merged: the issue was closed by another
+      contributor's fix.
     link:
-      label: "Issue #28635"
-      url: "[link to be supplied]"
+      label: "Pull request #29270"
+      url: https://github.com/n8n-io/n8n/pull/29270
     also:
       order: 4
-      summary: "Fixed a regression affecting adaptive thinking (issue #28635)."
-      meta: Contribution
+      summary: "Proposed a fix for a regression affecting adaptive thinking (pull request #29270, not merged)."
+      meta: Pull request
 
   - id: hono-middleware
     name: Hono middleware
     meta: TypeScript
-    what: Stripe webhook signature verification.
-    how: Uses Web Crypto so it runs on edge runtimes as well as Node.
+    what: Proposed Stripe webhook signature verification.
+    how: Uses Web Crypto so it runs on edge runtimes as well as Node. Not merged.
     link:
       label: "Pull request #1888"
-      url: "[link to be supplied]"
+      url: https://github.com/honojs/middleware/pull/1888
     also:
       order: 5
       summary: >-
-        Stripe webhook signature verification for edge runtimes via Web Crypto
-        (pull request #1888).
+        Proposed Stripe webhook signature verification for edge runtimes via
+        Web Crypto (pull request #1888, not merged).
       meta: Pull request
