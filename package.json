@@ -14,7 +14,9 @@
     "build:prod": "ELEVENTY_ENV=production eleventy && node scripts/prod-guard.js _site",
     "test": "vitest run",
     "test:e2e": "playwright test --pass-with-no-tests",
-    "check": "npm run build && npm test && npm run test:e2e"
+    "check": "npm run build && npm test && npm run test:e2e",
+    "test:visual": "npm run build && sh scripts/visual.sh",
+    "test:visual:update": "npm run build && sh scripts/visual.sh --update-snapshots"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",

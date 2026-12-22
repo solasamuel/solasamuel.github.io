@@ -1,0 +1,9 @@
+{#- One pillar of the work, linking to its writing page. -#}
+{% macro pillarCard(pillar) %}
+<article class="pillar-card">
+<p class="pillar-card__num label">{{ pillar.num }}</p>
+<h3>{{ pillar.name }}</h3>
+<p class="pillar-card__summary">{{ pillar.summary }}</p>
+<a class="pillar-card__link" href="/writing/{{ pillar.key }}/">Writing in this pillar<span class="vh">: {{ pillar.short }}</span> →</a>
+</article>
+{% endmacro %}

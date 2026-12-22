@@ -1,0 +1,10 @@
+{#- A research instrument in short form, as on Home. -#}
+{% macro workCard(project) %}
+<article class="work-card">
+<div class="work-card__head">
+<h3><a class="target" href="/work/#{{ project.id }}">{{ project.name }}</a></h3>
+<span class="work-card__meta">{{ project.home.meta }}</span>
+</div>
+<p>{{ project.home.summary }}</p>
+</article>
+{% endmacro %}

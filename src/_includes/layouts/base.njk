@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>{% headScript %}</script>
+<title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="alternate" type="application/rss+xml" title="Writing · {{ site.title }}" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__inner">
+<a class="wordmark" href="/">sola samuel<span class="wordmark__tail"> / independent research</span></a>
+<nav class="site-nav" aria-label="Main">
+{%- for item in site.nav %}
+<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif page.url.startsWith(item.url) %} aria-current="true"{% endif %}>{{ item.label }}</a>
+{%- endfor %}
+<button type="button" class="theme-toggle" data-theme-toggle>theme</button>
+</nav>
+</div>
+</header>
+{{ content | safe }}
+<footer class="site-footer">
+<div class="wrap site-footer__inner">
+<p class="site-footer__byline">{{ site.byline }} · {{ site.location }} · Site last updated <time datetime="{{ build.date | dateIso }}" data-build-date>{{ build.date | dateDisplay }}</time></p>
+<nav class="site-footer__links" aria-label="Site">
+<a href="/feed.xml">RSS</a>
+<a href="/disclosure/">Disclosure policy</a>
+<a href="/corrections/">Corrections</a>
+<a href="{{ site.links.github.url }}">GitHub</a>
+<a href="{{ site.links.linkedin.url }}">LinkedIn</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

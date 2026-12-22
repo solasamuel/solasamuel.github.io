@@ -1,0 +1,11 @@
+{#- One research log entry. `full` shows the year in the date (Home);
+    otherwise the date is short and the tag is shown (the log pages). -#}
+{% macro logEntry(entry, full=false) %}
+<li class="log-entry{% if full %} log-entry--full{% endif %}">
+<time class="log-entry__date" datetime="{{ entry.date | dateIso }}">{% if full %}{{ entry.date | dateDisplay }}{% else %}{{ entry.date | dateShort }}{% endif %}</time>
+<p>{{ entry.text }}</p>
+{%- if not full %}
+<span class="log-entry__tag">#{{ entry.tag }}</span>
+{%- endif %}
+</li>
+{% endmacro %}

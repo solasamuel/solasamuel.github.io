@@ -1,0 +1,25 @@
+// Visual snapshots. Baselines are made on Linux (the Playwright container),
+// so this file runs only in the "visual" project: in CI, or locally with
+// npm run test:visual.
+import { expect, test } from "@playwright/test";
+import { WIDTHS, useTheme } from "./pages.js";
+
+const SHOTS = [{ path: "/", name: "home" }];
+
+for (const { path, name } of SHOTS) {
+  for (const width of WIDTHS) {
+    for (const scheme of ["light", "dark"]) {
+      test(`${name} at ${width}px, ${scheme}`, async ({ page }) => {
+        await useTheme(page, { scheme, stored: null });
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page).toHaveScreenshot(`${name}-${width}-${scheme}.png`, {
+          fullPage: true,
+          // The build date changes every day.
+          mask: [page.locator("[data-build-date]")],
+        });
+      });
+    }
+  }
+}

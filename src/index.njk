@@ -1,13 +1,60 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sola Samuel, independent research</title>
-</head>
-<body>
-<main id="main">
-<h1>Sola Samuel, independent research</h1>
+---
+layout: layouts/base.njk
+---
+{%- from "components/pillar-card.njk" import pillarCard -%}
+{%- from "components/log-entry.njk" import logEntry -%}
+{%- from "components/work-card.njk" import workCard -%}
+{%- from "components/also-row.njk" import alsoRow -%}
+{%- from "components/contact-strip.njk" import contactStrip -%}
+{%- set posts = collections.posts or [] -%}
+<main id="main" class="wrap home">
+<section class="intro" aria-label="Introduction">
+<h1 class="display">I measure how AI assistants that read your private data can be turned against you, and I build the open tools to test it.</h1>
+<p class="lead">Software engineer by trade. I build scientific and decision-support software for a living, and I bring the same habits to AI security: state the method, show the numbers, publish what failed.</p>
+<p class="intro-byline">{{ site.byline }} · <a href="/about/">About and contact</a></p>
+</section>
+
+<section aria-labelledby="pillars-h">
+<h2 id="pillars-h" class="label section-label">What I work on</h2>
+<div class="pillar-row">
+{%- for pillar in site.pillars %}{{ pillarCard(pillar) }}{% endfor %}
+</div>
+</section>
+
+{%- if posts.length %}
+{%- set latest = posts | last %}
+<section aria-labelledby="latest-h">
+<h2 id="latest-h" class="label section-label">Latest writing</h2>
+<a class="latest" href="{{ latest.url }}">
+<span class="latest__meta"><span class="chip">{{ latest.data.format }}</span><span class="latest__date">{{ latest.data.date | dateDisplay }} · {{ (site.pillars | selectattr("key", "equalto", latest.data.pillar) | first).name }}</span></span>
+<span class="latest__title">{{ latest.data.title }}</span>
+<span class="latest__standfirst">{{ latest.data.standfirst }}</span>
+</a>
+<p class="more"><a href="/writing/">All writing →</a></p>
+</section>
+{%- endif %}
+
+<div class="home-pair">
+<section class="home-pair__item" aria-labelledby="log-h">
+<h2 id="log-h" class="label section-label">Research log</h2>
+<ol class="log-list">
+{%- for entry in (log | logEntries).slice(0, 3) %}{{ logEntry(entry, true) }}{% endfor %}
+</ol>
+<p class="more more--ruled"><a href="/log/">Full log →</a></p>
+</section>
+<section class="home-pair__item instruments" aria-labelledby="instruments-h">
+<h2 id="instruments-h" class="label">Research instruments</h2>
+{%- for project in projects.instruments %}{{ workCard(project) }}{% endfor %}
+</section>
+</div>
+
+<section aria-labelledby="also-h">
+<h2 id="also-h" class="label section-label">Also built</h2>
+<ul class="also-list">
+{%- for project in projects | alsoBuilt %}{{ alsoRow(project) }}{% endfor %}
+</ul>
+<p class="also-note">One idea runs through all of it: the model's instruction is a soft control, and a parser, a type or a gate is the real one.</p>
+</section>
+
+{{ contactStrip(site) }}
 </main>
-</body>
-</html>
