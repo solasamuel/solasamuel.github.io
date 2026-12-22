@@ -1,0 +1,76 @@
+---
+layout: layouts/base.njk
+---
+{%- from "components/chip.njk" import chip -%}
+{%- from "components/scope-box.njk" import scopeBox -%}
+{%- from "components/limitations.njk" import limitationsBox -%}
+{%- from "components/cite-block.njk" import citeBlock -%}
+{%- from "components/corrections-note.njk" import correctionsNote -%}
+{%- set parts = content | splitReferences -%}
+{%- set pillarInfo = site.pillars | findBy("key", pillar) -%}
+{%- set previous = collections.posts | getPreviousCollectionItem(page) -%}
+{%- set next = collections.posts | getNextCollectionItem(page) -%}
+<div class="wrap post-layout">
+<aside class="rail" aria-label="About this post">
+<div class="rail__item">
+<div class="rail__label">Pillar</div>
+<a class="target" href="/writing/{{ pillar }}/">{{ pillarInfo.name }}</a>
+</div>
+<div class="rail__item">
+<div class="rail__label">Format</div>
+{{ chip(format) }}
+</div>
+<div class="rail__item">
+<div class="rail__label">Published</div>
+<time datetime="{{ date | dateIso }}">{{ date | dateDisplay }}</time>
+</div>
+<div class="rail__item">
+<div class="rail__label">Last updated</div>
+<time datetime="{{ updated | dateIso }}">{{ updated | dateDisplay }}</time>
+</div>
+<div class="rail__item">
+<div class="rail__label">Reading time</div>
+{{ parts[0] | readingMinutes }} min
+</div>
+{%- set headings = content | toc %}
+{%- if headings.length %}
+<nav class="rail__toc" aria-label="On this page">
+<div class="rail__label">On this page</div>
+{%- for h in headings %}
+<a href="#{{ h.id }}">{{ h.text }}</a>
+{%- endfor %}
+</nav>
+{%- endif %}
+</aside>
+<main id="main" class="post">
+<h1 class="title">{{ title }}</h1>
+<p class="lead">{{ standfirst }}</p>
+<p class="post__byline">{{ site.byline }}</p>
+{{ scopeBox(shows, does_not_show) }}
+<div class="prose">
+{{ parts[0] | safe }}
+</div>
+{{ limitationsBox(limitations) }}
+{%- if parts[1] %}
+<section class="references" aria-labelledby="references">
+{{ parts[1] | safe }}
+</section>
+{%- endif %}
+{%- if doi %}
+{{ citeBlock(title, date, doi) }}
+{%- endif %}
+{{ correctionsNote(corrections) }}
+{%- if previous or next %}
+<nav class="more-writing" aria-label="More writing">
+{%- if previous %}
+<a class="more-writing__link" href="{{ previous.url }}"><span class="more-writing__label">← Previous</span>
+{{ previous.data.title }}</a>
+{%- endif %}
+{%- if next %}
+<a class="more-writing__link more-writing__link--next" href="{{ next.url }}"><span class="more-writing__label">Next →</span>
+{{ next.data.title }}</a>
+{%- endif %}
+</nav>
+{%- endif %}
+</main>
+</div>

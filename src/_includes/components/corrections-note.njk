@@ -1,0 +1,16 @@
+{#- Corrections made to a post, dated, or a note that there are none. -#}
+{% macro correctionsNote(corrections) %}
+{%- set list = corrections or [] %}
+<section class="corrections" aria-label="Corrections">
+<h2 class="label">Corrections · {{ list.length }}</h2>
+{%- if list.length %}
+<ol class="corrections__list">
+{%- for c in list %}
+<li><time datetime="{{ c.date | dateIso }}">{{ c.date | dateDisplay }}</time> {{ c.note }}</li>
+{%- endfor %}
+</ol>
+{%- else %}
+<p>None to date. Corrections are added here with the date and what changed. <a href="/corrections/">Corrections policy</a></p>
+{%- endif %}
+</section>
+{% endmacro %}
