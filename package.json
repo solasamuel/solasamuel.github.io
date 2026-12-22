@@ -1,0 +1,29 @@
+{
+  "name": "solasamuel.github.io",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Personal site and research blog of Sola Samuel, built with Eleventy.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "build:prod": "ELEVENTY_ENV=production eleventy && node scripts/prod-guard.js _site",
+    "test": "vitest run",
+    "test:e2e": "playwright test --pass-with-no-tests",
+    "check": "npm run build && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-plugin-rss": "3.1.0",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "fast-xml-parser": "5.12.1",
+    "js-yaml": "5.6.1",
+    "node-html-parser": "9.0.22",
+    "vitest": "5.1.2"
+  }
+}

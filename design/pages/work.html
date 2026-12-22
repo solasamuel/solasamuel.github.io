@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>work · design reference</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+body{margin:0}
+.t-light{--bg:#F6F8F9;--panel:#FFFFFF;--ink:#0F1A20;--muted:#3A4A52;--line:#B8C4CA;--accent:#0B5563;--soft:#EEF2F4;--code:#0F1A20;--codeink:#F6F8F9}
+.t-dark{--bg:#0E1519;--panel:#162027;--ink:#E8EEF1;--muted:#A9B8C0;--line:#33434C;--accent:#7FD1DE;--soft:#1B2830;--code:#070B0D;--codeink:#E8EEF1}
+.t-light a,.t-dark a{color:var(--accent);text-underline-offset:3px}
+.t-light a:hover,.t-dark a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tb{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.tb tbody tr:last-child td,.tb tbody tr:last-child th{border-bottom:0}
+@container (max-width: 700px){.rail{order:2}}
+</style>
+</head>
+<body>
+<div class="t-light" style="container-type: inline-size; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.65">
+<a href="#main" style="position: absolute; left: -9999px">Skip to content</a>
+<header style="border-bottom: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between">
+<a href="home.html" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 12px 0">sola samuel<span style="color: var(--accent)"> / independent research</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; font-weight: 500; align-items: center">
+<a href="writing.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Writing</a>
+<a href="log.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research log</a>
+<a href="research.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Research</a>
+<a href="work.html" aria-current="page" style="color: var(--ink); padding: 12px 0; text-decoration-thickness: 2px">Work</a>
+<a href="talks.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">Talks</a>
+<a href="about.html" style="color: var(--ink); padding: 12px 0; text-decoration: none">About</a>
+<button type="button" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; min-height: 44px; padding: 0 14px; background: var(--ink); color: var(--bg); border: 0; border-radius: 4px; cursor: pointer">theme: light</button>
+</nav>
+</div>
+</header>
+<main id="main" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 64px">
+<h1 style="margin: 0; font-size: clamp(30px, 3.4cqw, 44px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">Work</h1>
+<p style="margin: 16px 0 0; max-width: 760px; font-size: 19px; color: var(--muted)">Open tools and contributions. In each, the model's instruction is treated as a soft control, and a parser, a type or a gate as the real one.</p>
+<h2 style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Research instruments</h2>
+<div style="display: flex; flex-direction: column; gap: 16px"><article style="padding: 28px; background: var(--panel); border: 1px solid var(--ink); border-radius: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between"><h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em">RAG Pipeline Inspector</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">MIT · release 0.1.0</span></div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 20px 40px">
+<div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px">What it does</div><p style="margin: 0; font-size: 17px; line-height: 1.55">Shows what a RAG pipeline retrieved, the exact prompt built, and which chunk each sentence of the answer came from. About 17,000 lines, 177 test cases; searches 10,000 vectors of 1,024 dimensions in 15 ms at the 95th percentile.</p></div>
+<div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px">The decision that matters</div><p style="margin: 0; font-size: 17px; line-height: 1.55">Retrieved text is treated as untrusted. Injection content is displayed and never acted on, and the tool listens on the local machine only by default. Accessibility is checked to WCAG 2.2 AAA.</p></div>
+</div>
+<p style="margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span style="color: var(--muted)">TypeScript · React · Hono · Vitest · Playwright</span><a href="#" style="padding: 12px 0">github.com/solasamuel/rag-pipeline-inspector</a></p>
+<div style="margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden"><div style="padding: 6px 14px; background: var(--soft); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Cite this</div><p style="margin: 0; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6">Samuel, S. RAG Pipeline Inspector, version 0.1.0. doi:[TO BE ISSUED]</p></div>
+</article><article style="padding: 28px; background: var(--panel); border: 1px solid var(--ink); border-radius: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between"><h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em">llmtap</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">Release pending</span></div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 20px 40px">
+<div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px">What it does</div><p style="margin: 0; font-size: 17px; line-height: 1.55">Records LLM traffic through a local proxy, replays it against changed prompts or models, and uses a judge as a regression gate for CI.</p></div>
+<div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px">The decision that matters</div><p style="margin: 0; font-size: 17px; line-height: 1.55">Redaction is enforced by type: only a redacted value can be saved, so the unredacted path does not compile. A judge that fails is an error, never a pass.</p></div>
+</div>
+<p style="margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span style="color: var(--muted)">Go · SQLite</span><span style="padding: 12px 0; color: var(--muted)">Repository link on release</span></p>
+<div style="margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden"><div style="padding: 6px 14px; background: var(--soft); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">Cite this</div><p style="margin: 0; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6">Citation available on release.</p></div>
+</article></div>
+<h2 style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Other open-source projects</h2>
+<ul style="list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line)"><li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line)">
+<div style="flex: 0 0 210px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">claude-query</h3><p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">TypeScript · published to npm · 170+ tests</p></div>
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 17px; line-height: 1.55">Plain-English queries over PostgreSQL, CSV, JSON, Notion and Airtable.</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted)">Every generated query is parsed and rejected unless it is a single SELECT. A schema-only mode sends no rows.</p></div>
+<a href="#" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 12px 0">npm: claude-query</a>
+</li><li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line)">
+<div style="flex: 0 0 210px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">blaze</h3><p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">Go</p></div>
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 17px; line-height: 1.55">A concurrent HTTP load tester reporting p50, p95 and p99 latency.</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted)">A worker pool with every concurrent path verified under the race detector.</p></div>
+<a href="#" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 12px 0">github.com/solasamuel/blaze</a>
+</li><li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line)">
+<div style="flex: 0 0 210px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">CarbonStamp</h3><p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">TypeScript · React · D3</p></div>
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 17px; line-height: 1.55">A browser extension estimating per-page carbon emissions.</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted)">Runs entirely client-side, with no backend to send browsing history to.</p></div>
+<a href="#" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 12px 0">[link to be supplied]</a>
+</li><li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line)">
+<div style="flex: 0 0 210px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">GitBrief and DebugBuddy</h3><p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">TypeScript · React</p></div>
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 17px; line-height: 1.55">A pull-request explainer and a DevTools error explainer.</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted)">Large diffs are segmented so file-level context survives.</p></div>
+<a href="#" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 12px 0">[link to be supplied]</a>
+</li></ul>
+<h2 style="margin: 56px 0 14px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Contributions to other projects</h2>
+<ul style="list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line)"><li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line)">
+<div style="flex: 0 0 210px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">n8n, Anthropic node</h3><p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">TypeScript</p></div>
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 17px; line-height: 1.55">Fixed a regression affecting adaptive thinking.</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted)">Traced to a deprecated request format; the fix keeps older configurations working.</p></div>
+<a href="#" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 12px 0">Issue #28635</a>
+</li><li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line)">
+<div style="flex: 0 0 210px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">Hono middleware</h3><p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">TypeScript</p></div>
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 17px; line-height: 1.55">Stripe webhook signature verification.</p><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted)">Uses Web Crypto so it runs on edge runtimes as well as Node.</p></div>
+<a href="#" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 12px 0">Pull request #1888</a>
+</li></ul>
+</main>
+<footer style="border-top: 1px solid var(--ink); background: var(--panel)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">
+<span>Sola Samuel, independent research · United Kingdom · Site last updated 22 Dec 2026</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 22px"><a href="#" style="padding: 12px 0">RSS</a><a href="disclosure.html" style="padding: 12px 0">Disclosure policy</a><a href="disclosure.html" style="padding: 12px 0">Corrections</a><a href="#" style="padding: 12px 0">GitHub</a><a href="#" style="padding: 12px 0">LinkedIn</a></span>
+</div>
+</footer>
+</div>
+</body>
+</html>

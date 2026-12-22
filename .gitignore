@@ -1,0 +1,10 @@
+node_modules/
+_site/
+.cache/
+test-results/
+playwright-report/
+.DS_Store
+*.log
+*.tgz
+.env
+.forbidden-terms
