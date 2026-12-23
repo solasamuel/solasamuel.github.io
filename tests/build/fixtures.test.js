@@ -1,25 +1,37 @@
 // Builds a copy of the site with extra posts from tests/fixtures, to check
 // behaviour the real content does not exercise.
 import { execFileSync } from "node:child_process";
-import { cpSync, readdirSync, rmSync } from "node:fs";
+import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { page, text } from "../support/html.js";
 
 const ROOT = ".cache/test/fixtures";
 
-function buildWith(name, fixtureDir) {
+function buildWith(name, fixtureDir, env = {}) {
   const dir = join(ROOT, name);
   rmSync(dir, { recursive: true, force: true });
   cpSync("src", join(dir, "src"), { recursive: true });
   for (const f of readdirSync(fixtureDir)) {
+    if (f === "social") continue;
     cpSync(join(fixtureDir, f), join(dir, "src/writing/posts", f));
+  }
+  // A fixture's own link-preview cards: images copied, records merged.
+  const social = join(fixtureDir, "social");
+  for (const f of readdirSync(fixtureDir).includes("social") ? readdirSync(social) : []) {
+    if (f !== "cards.json") cpSync(join(social, f), join(dir, "src/social", f));
+  }
+  if (readdirSync(fixtureDir).includes("social")) {
+    const records = join(dir, "src/social/cards.json");
+    const merged = { ...JSON.parse(readFileSync(records, "utf8")), ...JSON.parse(readFileSync(join(social, "cards.json"), "utf8")) };
+    writeFileSync(records, JSON.stringify(merged, null, 2));
   }
   const out = join(dir, "out");
   try {
     execFileSync("npx", ["@11ty/eleventy", `--input=${dir}/src`, `--output=${out}`, "--quiet"], {
       encoding: "utf8",
       stdio: "pipe",
+      env: { ...process.env, ...env },
     });
     return { ok: true, out };
   } catch (e) {
@@ -98,5 +110,30 @@ describe("components on fixture posts", () => {
         "/writing/integrated-gpu-prompt-speed/",
       ],
     ]);
+  });
+});
+
+// The fixture posts have no link-preview card of their own in src/social.
+describe("a post without its card", () => {
+  it("falls back to the site card in a development build", () => {
+    const result = buildWith("no-card", "tests/fixtures/posts", { ELEVENTY_ENV: "development" });
+    if (!result.ok) throw new Error(result.log);
+    const og = page(result.out, "/writing/fixture-older/").querySelector('meta[property="og:image"]');
+    expect(og.getAttribute("content")).toMatch(/\/assets\/social\.png$/);
+    expect(result.log ?? "").not.toContain("Error");
+  });
+
+  it("stops a production build, naming the post and the command that draws it", () => {
+    const result = buildWith("no-card-prod", "tests/fixtures/posts", { ELEVENTY_ENV: "production" });
+    expect(result.ok).toBe(false);
+    expect(result.log).toContain("fixture-older");
+    expect(result.log).toContain("npm run social-image");
+  });
+
+  it("stops a production build when a card no longer matches its post", () => {
+    const result = buildWith("stale-card-prod", "tests/fixtures/stale-card", { ELEVENTY_ENV: "production" });
+    expect(result.ok).toBe(false);
+    expect(result.log).toContain("fixture-stale");
+    expect(result.log).toContain("out of date");
   });
 });
