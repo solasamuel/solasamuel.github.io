@@ -26,7 +26,7 @@ npm run test:e2e    # browser tests on the built site (Playwright, axe)
 npm run check       # build, then every test; this is what CI runs
 npm run test:linux  # every browser test in the same Linux image as CI (needs Docker); run before merging
 npm run test:visual # just the screenshot comparisons, in that image
-npm run social-image  # redraw the link-preview card after changing the site title or description
+npm run social-image  # redraw the link-preview cards (see "Link previews and printing")
 ```
 
 ## Layout
@@ -163,8 +163,15 @@ WebAssembly needs; it never allows `eval()` or inline code.
 
 ## Link previews and printing
 
-Every page names one site-wide preview card, `src/assets/social.png`, in its
-Open Graph tags. Posts print on white with navigation left out and link
+Each post has its own preview card in its Open Graph tags: its pillar and
+format, its title, the byline and the site's address, drawn into
+`src/social/<post>.png`. Every other page uses the site card,
+`src/assets/social.png`. Run `npm run social-image` after adding a post or
+changing a post's title, pillar or format, or the site's title, description,
+byline or address; commit what it writes. `src/social/cards.json` records the
+text on each card, and a production build stops if a post's card is missing
+or no longer matches it (other builds warn and use the site card). A card is
+published only with its post, so a draft's card never goes out. Posts print on white with navigation left out and link
 addresses written out, whichever theme is in use.
 
 ## Deploying
