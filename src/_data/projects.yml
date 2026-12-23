@@ -22,7 +22,8 @@ instruments:
     link:
       label: github.com/solasamuel/rag-pipeline-inspector
       url: https://github.com/solasamuel/rag-pipeline-inspector
-    cite: "Samuel, S. RAG Pipeline Inspector, version 0.1.0. doi:[TO BE ISSUED]"
+    # Add " doi:<DOI>" to the end once it is issued.
+    cite: Samuel, S. RAG Pipeline Inspector, version 0.1.0.
     home:
       meta: TypeScript · MIT · 0.1.0
       summary: >-

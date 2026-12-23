@@ -11,9 +11,13 @@ Update this file whenever a placeholder is added or resolved.
 
 These sit on pages that are published.
 
-| Placeholder | Where it appears | Needed |
+None at present.
+
+## Waiting, but not on the site
+
+| Item | Where it goes | Needed |
 | --- | --- | --- |
-| `doi:[TO BE ISSUED]` (RAG Pipeline Inspector) | Work page cite block (projects data) | DOI once issued; none found in the repository |
+| RAG Pipeline Inspector DOI | End of its `cite` in `src/_data/projects.yml`, as ` doi:<DOI>` | DOI once issued; until then the citation is shown without one |
 
 ## Inside the draft benchmark post (not published until the draft flag is removed)
 
