@@ -98,6 +98,12 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
       ]);
     });
 
+    it("cites RAG Pipeline Inspector without a DOI until one is issued", () => {
+      const cite = main.querySelector('#rag-pipeline-inspector section[aria-label^="Cite"] p');
+      expect(text(cite)).toBe("Samuel, S. RAG Pipeline Inspector, version 0.1.0.");
+      expect(text(main)).not.toMatch(/doi:\s*\[/i);
+    });
+
     it("shows each instrument in full, with an id Home links to, and how to cite it", () => {
       const cards = main.querySelectorAll("article.instrument");
       expect(cards.map((c) => c.getAttribute("id"))).toEqual(projects.instruments.map((p) => p.id));
