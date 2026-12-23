@@ -111,7 +111,7 @@ contributions:
   - id: n8n-anthropic-node
     name: n8n, Anthropic node
     meta: TypeScript
-    what: Proposed a fix for a regression affecting adaptive thinking (issue #28635).
+    what: "Proposed a fix for a regression affecting adaptive thinking (issue #28635)."
     how: >-
       Traced to a deprecated request format; the proposed fix kept older
       configurations working. Not merged: the issue was closed by another

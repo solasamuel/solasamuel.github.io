@@ -5,7 +5,9 @@ export const WRITING = ["/writing/", "/writing/security/", "/writing/instruments
 
 export const LOG = ["/log/", "/log/2026/"];
 
-export const PAGES = ["/", ...WRITING, ...LOG, ...POSTS];
+export const SECTIONS = ["/research/", "/work/", "/talks/", "/about/", "/disclosure/", "/corrections/", "/404.html"];
+
+export const PAGES = ["/", ...WRITING, ...LOG, ...SECTIONS, ...POSTS];
 
 export const WIDTHS = [390, 1440];
 

@@ -76,6 +76,17 @@ describe("components on fixture posts", () => {
     ]);
   });
 
+  it("collects every post's corrections on the Corrections page, newest first, linked to the post", () => {
+    const made = page(out, "/corrections/").querySelector('section[aria-labelledby="made-h"]');
+    const items = made.querySelectorAll("li");
+    expect(items.map((li) => text(li))).toEqual([
+      "3 Nov 2026 Fixture post, older: Second correction.",
+      "2 Nov 2026 Fixture post, older: First correction.",
+    ]);
+    expect(items[0].querySelector("a").getAttribute("href")).toBe("/writing/fixture-older/");
+    expect(items[0].querySelector("time").getAttribute("datetime")).toBe("2026-11-03");
+  });
+
   it("links to the previous and next posts by date", () => {
     const links = (doc) =>
       doc.querySelectorAll('nav[aria-label="More writing"] a').map((a) => [text(a), a.getAttribute("href")]);

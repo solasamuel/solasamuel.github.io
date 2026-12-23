@@ -21,13 +21,4 @@ export const REQUIRED_URLS = [
   "/sitemap.xml",
 ];
 
-export const PENDING = new Set([
-  // step 5
-  "/research/",
-  "/work/",
-  "/talks/",
-  "/about/",
-  "/disclosure/",
-  "/corrections/",
-  "/404.html",
-]);
+export const PENDING = new Set([]);

@@ -9,6 +9,12 @@ const SHOTS = [
   { path: "/writing/", name: "writing" },
   { path: "/writing/security/", name: "writing-empty" },
   { path: "/log/", name: "log" },
+  { path: "/research/", name: "research" },
+  { path: "/work/", name: "work" },
+  { path: "/talks/", name: "talks" },
+  { path: "/about/", name: "about" },
+  { path: "/disclosure/", name: "disclosure" },
+  { path: "/404.html", name: "404" },
   { path: "/writing/integrated-gpu-prompt-speed/", name: "post" },
 ];
 

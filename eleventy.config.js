@@ -163,6 +163,13 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("byMonth", byMonth);
 
+  // Every correction to a published post, newest first, with its post.
+  eleventyConfig.addFilter("allCorrections", (posts) =>
+    (posts ?? [])
+      .flatMap((post) => (post.data.corrections ?? []).map((c) => ({ ...c, post })))
+      .sort((a, b) => new Date(b.date) - new Date(a.date)),
+  );
+
   // The years that have a log file, newest first, for the year pages.
   eleventyConfig.addGlobalData("logYears", () =>
     readdirSync("src/_data/log")

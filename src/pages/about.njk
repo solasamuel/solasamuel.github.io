@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+title: About
+description: A software engineer and an independent AI security researcher, based in the United Kingdom.
+permalink: /about/
+---
+<main id="main" class="wrap page">
+<div class="about">
+<div class="about__main">
+<h1 class="title">About</h1>
+<p class="page-lead">I am a software engineer and an independent AI security researcher, based in the {{ site.location }}.</p>
+<p class="about__p">I have worked as a full-stack engineer since 2021. My day job is building decision-support tools, geospatial platforms and scientific models for an environmental consultancy, often turning models from published research into working software. That work taught me to distrust a result until the method is written down.</p>
+<p class="about__p">In my own time I study how AI assistants that read private data can be manipulated through that data, and I build open tools to measure it. I studied Computer Science at the University of Birmingham, where my dissertation was on predictive analysis with machine-learning models.</p>
+<h2 class="section-title">How I work</h2>
+<ul class="plain-list">
+<li>I test only my own systems, with synthetic data.</li>
+<li>I report flaws in other people's software privately before I write about them.</li>
+<li>I publish the method, the numbers and the limits, including results that did not go my way.</li>
+<li>I correct errors in place, with a date.</li>
+</ul>
+<h2 class="section-title">Open to</h2>
+<p class="section-p">Collaboration on agent-security research, review of drafts and tools, and speaking at meetups and conferences.</p>
+</div>
+<aside class="about__aside" aria-label="Contact and skills">
+<div class="contact-card">
+<p class="label">Contact</p>
+<p class="contact-card__links">
+<a class="target" href="mailto:{{ site.email }}">{{ site.email }}</a>
+<a class="target" href="{{ site.links.github.url }}">{{ site.links.github.label }}</a>
+<a class="target" href="{{ site.links.linkedin.url }}">{{ site.links.linkedin.label }}</a>
+</p>
+</div>
+<div class="skills">
+<p class="label">Tools I use most</p>
+<dl>
+<div><dt>Languages</dt><dd>Go, TypeScript, Python, C#/.NET, SQL</dd></div>
+<div><dt>Web</dt><dd>React, Node.js, ASP.NET Core</dd></div>
+<div><dt>Data</dt><dd>PostgreSQL, SQLite</dd></div>
+<div><dt>Infrastructure</dt><dd>Docker, Kubernetes, Azure, GitHub Actions</dd></div>
+</dl>
+</div>
+</aside>
+</div>
+</main>
