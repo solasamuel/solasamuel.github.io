@@ -6,6 +6,7 @@ import { escapeHtml } from "./lib/escape.js";
 import { validatePost } from "./lib/frontmatter.js";
 import { contentSecurityPolicy } from "./lib/csp.js";
 import { buildSearchIndex } from "./lib/search-index.js";
+import { copyCards, postCard } from "./lib/social-cards.js";
 import { HEAD_SCRIPT } from "./lib/head-script.js";
 import { byMonth, logEntries, validateLog } from "./lib/log.js";
 import { readingMinutes } from "./lib/reading-time.js";
@@ -70,6 +71,9 @@ export default function (eleventyConfig) {
     if (data.draft && PRODUCTION) return false;
   });
 
+  // Each post's link-preview card (posts.11tydata.js asks for it).
+  eleventyConfig.addGlobalData("postCard", () => (data) => postCard(data, { strict: PRODUCTION }));
+
   eleventyConfig.addCollection("posts", (api) =>
     api
       .getAll()
@@ -102,11 +106,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("headScript", () => HEAD_SCRIPT);
   eleventyConfig.addShortcode("contentSecurityPolicy", (search) => contentSecurityPolicy({ search: !!search }));
 
-  // The search index, from the posts just written.
+  // The search index and the posts' link-preview cards, from the posts just written.
   // (`directories.output` follows --output; `dir.output` does not.)
   eleventyConfig.on("eleventy.after", async ({ directories, results }) => {
     const posts = results.filter((r) => r.inputPath.includes("/writing/posts/") && r.url);
     await buildSearchIndex(directories.output, posts);
+    copyCards(directories.input, directories.output, posts);
   });
 
   // Post components. `chart` draws the table the post's front matter names;
