@@ -188,9 +188,26 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
 
   describe("Corrections", () => {
     const main = page(dir, "/corrections/").querySelector("main");
-    it("uses the policy template, with the policy text still to be supplied", () => {
-      expect(text(main.querySelector(".policy__label"))).toBe("Policy");
-      expect(text(main.querySelector(".lead"))).toBe("[corrections policy text to be supplied]");
+    it("uses the policy template, dated like the Disclosure policy", () => {
+      expect(text(main.querySelector(".policy__label"))).toBe("Policy · Last updated 23 Dec 2026");
+      expect(text(main.querySelector(".page-lead"))).toBe("How I correct mistakes in what I publish.");
+    });
+    it("sets out the policy in sections, ending with the list of corrections made", () => {
+      expect(main.querySelectorAll("h2").map(text)).toEqual([
+        "What counts as a correction",
+        "How a post is corrected",
+        "When a result does not hold up",
+        "The research log",
+        "Reporting a mistake",
+        "Corrections made",
+      ]);
+    });
+    it("keeps the promises made elsewhere on the site", () => {
+      const body = text(main);
+      expect(body).toContain("I fix the error in place"); // About: "I correct errors in place, with a date."
+      expect(body).toContain("with the date and what changed"); // each post's corrections note
+      expect(body).toContain("Log entries are not edited afterwards"); // the log's introduction
+      expect(main.querySelector('a[href="/about/"]')).not.toBeNull();
     });
     it("lists corrections made to published posts, or says there are none", () => {
       expect(text(main.querySelector('section[aria-labelledby="made-h"]'))).toBe("Corrections made None to date.");

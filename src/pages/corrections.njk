@@ -3,9 +3,24 @@ layout: layouts/policy.njk
 title: Corrections
 description: How errors are corrected, and every correction made so far.
 permalink: /corrections/
+updated: 2026-12-23
 ---
 {%- set made = collections.posts | allCorrections -%}
-<p class="page-lead lead">[corrections policy text to be supplied]</p>
+<p class="page-lead">How I correct mistakes in what I publish.</p>
+<h2 class="section-title">What counts as a correction</h2>
+<p class="section-p">Any change to a fact, a number, a chart, a method or a conclusion. Fixing a typo, a broken link or a sentence's wording without changing its meaning is not a correction and is not listed, but it does change the post's last-updated date.</p>
+<h2 class="section-title">How a post is corrected</h2>
+<ol class="plain-list plain-list--numbered">
+<li>I fix the error in place, so the post says what I now think is right.</li>
+<li>I add a note to the post's corrections box, with the date and what changed. Where a result changes, the note gives the old figure as well as the new one.</li>
+<li>I list the correction on this page, newest first, with a link to the post.</li>
+</ol>
+<h2 class="section-title">When a result does not hold up</h2>
+<p class="section-p">If a mistake means a post's main finding no longer stands, its correction note says so plainly. I do not delete the post or quietly rewrite it; a result that failed is still worth knowing about.</p>
+<h2 class="section-title">The research log</h2>
+<p class="section-p">Log entries are not edited afterwards. A mistake in the log is corrected in a later entry.</p>
+<h2 class="section-title">Reporting a mistake</h2>
+<p class="section-p">Use the details on the <a href="/about/">About page</a>. Say which post and what is wrong; a source or a way to check it helps. If you would like to be named in the correction, say so.</p>
 <section aria-labelledby="made-h">
 <h2 class="section-title" id="made-h">Corrections made</h2>
 {%- if made.length %}
