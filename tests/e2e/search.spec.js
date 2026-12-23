@@ -1,5 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect as baseExpect, test } from "@playwright/test";
+
+// The first search downloads and compiles Pagefind's WebAssembly, which can
+// take several seconds on a slow machine (or an emulated one), so checks here
+// wait up to 15 s instead of the usual 5.
+const expect = baseExpect.configure({ timeout: 15_000 });
 import { WRITING } from "./pages.js";
 
 // Search on the Writing pages of the development build, which has the draft
