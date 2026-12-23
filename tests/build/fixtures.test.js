@@ -126,7 +126,8 @@ describe("a post without its card", () => {
   it("stops a production build, naming the post and the command that draws it", () => {
     const result = buildWith("no-card-prod", "tests/fixtures/posts", { ELEVENTY_ENV: "production" });
     expect(result.ok).toBe(false);
-    expect(result.log).toContain("fixture-older");
+    // The build stops at the first post it finds without a card.
+    expect(result.log).toMatch(/card for fixture-(older|newer) is missing/);
     expect(result.log).toContain("npm run social-image");
   });
 
