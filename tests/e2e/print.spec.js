@@ -80,6 +80,19 @@ for (const path of POSTS) {
       }
     });
 
+    test("keeps all text dark, as printers leave out background colours", async ({ page }) => {
+      const light = await page.$$eval("body *", (els) =>
+        els
+          .filter((e) => e.checkVisibility() && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+          .filter((e) => {
+            const [r, g, b] = getComputedStyle(e).color.match(/\d+/g).map(Number);
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b > 140;
+          })
+          .map((e) => `${e.tagName.toLowerCase()}.${e.className}: ${e.textContent.trim().slice(0, 30)}`),
+      );
+      expect(light).toEqual([]);
+    });
+
     test("makes a PDF", async ({ page }) => {
       const pdf = await page.pdf({ format: "A4" });
       expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
