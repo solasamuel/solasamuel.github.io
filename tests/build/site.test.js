@@ -81,14 +81,16 @@ describe.each(Object.entries(BUILDS))("%s build", (_mode, dir) => {
     });
 
     it("runs the theme script before the stylesheet and any content loads", () => {
-      // Only the charset and viewport may come before it in <head>, so a
-      // stored theme is applied before anything can be drawn.
+      // Only the charset, the security policy (which must precede the script
+      // it allows) and the viewport may come before it in <head>, so a stored
+      // theme is applied before anything can be drawn.
       const head = doc.querySelector("head").childNodes.filter((n) => n.nodeType === 1);
       const scriptAt = head.findIndex((n) => n.tagName === "SCRIPT");
-      expect(head.slice(0, scriptAt).map((n) => n.toString())).toEqual([
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-      ]);
+      const before = head.slice(0, scriptAt).map((n) => n.toString());
+      expect(before).toHaveLength(3);
+      expect(before[0]).toBe('<meta charset="utf-8">');
+      expect(before[1]).toMatch(/^<meta http-equiv="Content-Security-Policy" content="[^"]+">$/);
+      expect(before[2]).toBe('<meta name="viewport" content="width=device-width, initial-scale=1">');
       const sheetAt = head.findIndex((n) => n.tagName === "LINK" && n.getAttribute("rel") === "stylesheet");
       expect(sheetAt).toBeGreaterThan(scriptAt);
     });
