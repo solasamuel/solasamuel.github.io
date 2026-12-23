@@ -3,7 +3,7 @@ import { validatePost } from "../../lib/frontmatter.js";
 import { validPost } from "../support/sample-post.js";
 
 const REQUIRED = [
-  "title", "standfirst", "date", "updated", "pillar", "format",
+  "title", "standfirst", "summary", "date", "updated", "pillar", "format",
   "shows", "does_not_show", "limitations",
 ];
 
@@ -28,7 +28,7 @@ describe("validatePost", () => {
     expect(validatePost(post)).toEqual([`${field} is required`]);
   });
 
-  it.each(["title", "standfirst", "shows", "does_not_show", "limitations"])(
+  it.each(["title", "standfirst", "summary", "shows", "does_not_show", "limitations"])(
     "rejects a blank %s",
     (field) => {
       expect(validatePost({ ...validPost(), [field]: "  " })).toEqual([`${field} is required`]);

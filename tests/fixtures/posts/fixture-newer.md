@@ -5,6 +5,7 @@ date: 2026-11-02
 updated: 2026-11-02
 pillar: instruments
 format: engineering
+summary: A fixture used by the build tests.
 shows: That the components render.
 does_not_show: Anything about the real site.
 limitations: A test fixture.

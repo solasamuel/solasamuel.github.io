@@ -8,6 +8,9 @@ standfirst: >-
 # The publication date is not yet known; see PLACEHOLDERS.md.
 date: 2027-01-09
 updated: 2027-01-09
+summary: >-
+  Prompt reading is limited by arithmetic, which an old graphics chip has more
+  of. Generation barely moves.
 pillar: private-ai
 format: benchmark
 shows: Prompt reading is limited by arithmetic, which the graphics chip has more of.

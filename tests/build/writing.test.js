@@ -77,8 +77,9 @@ describe.each(Object.entries(BUILDS))("writing pages, %s build", (mode, dir) => 
       const link = item.querySelector("h2 a");
       expect(text(link)).toBe("A 2016 integrated GPU reads prompts six times faster than its CPU");
       expect(link.getAttribute("href")).toBe("/writing/integrated-gpu-prompt-speed/");
-      expect(text(item.querySelector(".post-item__claim"))).toBe(
-        "Prompt reading is limited by arithmetic, which the graphics chip has more of.",
+      // The list line is the post's summary, as in the design.
+      expect(text(item.querySelector(".post-item__summary"))).toBe(
+        "Prompt reading is limited by arithmetic, which an old graphics chip has more of. Generation barely moves.",
       );
       expect(text(item.querySelector(".post-item__pillar"))).toBe("Private AI");
       expect(text(main.querySelector(".list-count"))).toBe("1 piece · RSS feed");

@@ -23,6 +23,7 @@ export const SPEEDS = {
 export const validPost = () => ({
   title: "A title",
   standfirst: "A standfirst.",
+  summary: "A one-line summary for lists.",
   date: new Date("2027-01-09"),
   updated: new Date("2027-01-10"),
   pillar: "private-ai",

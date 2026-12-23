@@ -5,6 +5,7 @@ date: 2026-11-01
 updated: 2026-11-03
 pillar: security
 format: research
+summary: A fixture used by the build tests.
 shows: That the components render.
 does_not_show: Anything about the real site.
 limitations: A test fixture.
