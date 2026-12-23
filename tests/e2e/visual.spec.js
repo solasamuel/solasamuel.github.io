@@ -35,3 +35,17 @@ for (const { path, name } of SHOTS) {
     }
   }
 }
+
+// The post as printed on A4 (screen-sized, with print styles applied), from
+// a dark system theme: it must still come out dark on white.
+test("post in print, from a dark theme", async ({ page }) => {
+  await useTheme(page, { scheme: "dark", stored: "dark" });
+  await page.emulateMedia({ media: "print", colorScheme: "dark" });
+  await page.setViewportSize({ width: 718, height: 1047 });
+  await page.goto("/writing/integrated-gpu-prompt-speed/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page).toHaveScreenshot("post-print.png", {
+    fullPage: true,
+    mask: [page.locator("[data-build-date]")],
+  });
+});
