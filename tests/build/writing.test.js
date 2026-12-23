@@ -51,8 +51,10 @@ describe.each(Object.entries(BUILDS))("writing pages, %s build", (mode, dir) => 
       );
     });
 
-    it("has no search field yet, and no form at all", () => {
-      expect(doc.querySelectorAll("form, input")).toHaveLength(0);
+    // Search appears once there is a post to find (search.test.js covers it).
+    it(dev ? "has the search form and no other form" : "has no search field, and no form at all", () => {
+      expect(doc.querySelectorAll("form").map((f) => f.getAttribute("role"))).toEqual(dev ? ["search"] : []);
+      expect(doc.querySelectorAll("input")).toHaveLength(dev ? 1 : 0);
     });
 
     const listed = dev && (label === "All" || label === "Private AI");

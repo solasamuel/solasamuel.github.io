@@ -55,9 +55,14 @@ describe("development build, which has a post", () => {
     const body = doc.querySelector("[data-pagefind-body]");
     expect(body.tagName).toBe("MAIN");
     expect(body.getAttribute("data-pagefind-filter")).toBe("pillar:private-ai");
-    expect(body.getAttribute("data-pagefind-meta")).toBe(
-      "date:9 Jan 2027, iso:2027-01-09, format:benchmark, pillar:Private AI",
-    );
+    const meta = body.querySelectorAll("[data-pagefind-meta]");
+    expect(meta.map((m) => m.getAttribute("data-pagefind-meta"))).toEqual([
+      "date:9 Jan 2027", "iso:2027-01-09", "format:benchmark", "pillar:Private AI",
+    ]);
+    for (const m of meta) {
+      expect(m.hasAttribute("hidden")).toBe(true);
+      expect(m.textContent).toBe("");
+    }
     // Boilerplate that would match every search is left out.
     for (const s of [".cite", ".corrections"]) {
       expect(doc.querySelector(s).hasAttribute("data-pagefind-ignore"), s).toBe(true);
