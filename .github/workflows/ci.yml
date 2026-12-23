@@ -15,6 +15,10 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --ipc=host
+    # Private terms the pages must not contain (see DEPLOY.md). Without the
+    # secret those checks are skipped here; the deploy refuses to run.
+    env:
+      FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

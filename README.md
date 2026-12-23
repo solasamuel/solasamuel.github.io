@@ -20,7 +20,7 @@ works with JavaScript turned off.
 npm ci              # install the pinned dependencies
 npm run dev         # build and serve at http://localhost:8080, rebuilding on change
 npm run build       # build to _site/ (drafts included, for previewing)
-npm run build:prod  # production build: drafts left out, fails on any placeholder
+npm run build:prod  # production build: empties _site, leaves drafts out, fails on any placeholder
 npm test            # unit and build tests (Vitest)
 npm run test:e2e    # browser tests on the built site (Playwright, axe)
 npm run check       # build, then every test; this is what CI runs
@@ -153,6 +153,12 @@ another host is blocked by the browser, and the tests fail if one is added.
 Every page names one site-wide preview card, `src/assets/social.png`, in its
 Open Graph tags. Posts print on white with navigation left out and link
 addresses written out, whichever theme is in use.
+
+## Deploying
+
+`.github/workflows/deploy.yml` publishes to GitHub Pages after every check
+passes. It is off until turned on; see `DEPLOY.md` for the settings, the
+switch and adding a custom domain.
 
 ## Placeholders
 
