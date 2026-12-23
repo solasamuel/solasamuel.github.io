@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { PAGES, POSTS, WIDTHS } from "./pages.js";
+import { PAGES, WIDTHS } from "./pages.js";
 
 for (const path of PAGES) {
   for (const width of WIDTHS) {
@@ -26,7 +26,8 @@ for (const path of PAGES) {
   });
 }
 
-for (const path of POSTS) {
+// The spec's limit is for a text post; every page is held to it.
+for (const path of PAGES) {
   test(`${path} weighs under 200 KB, images excluded`, async ({ page }) => {
     await page.goto(path, { waitUntil: "networkidle" });
     const bytes = await page.evaluate(() =>
