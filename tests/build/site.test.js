@@ -6,7 +6,7 @@ import { findForbidden } from "../../lib/forbidden.js";
 import { HEAD_SCRIPT } from "../../lib/head-script.js";
 import { GENERIC_PATTERNS, privateTerms } from "../support/forbidden-terms.js";
 import { filesWith, text } from "../support/html.js";
-import { BUILDS, listFiles } from "./paths.js";
+import { BUILDS, SEARCH_PAGES, listFiles } from "./paths.js";
 
 const NAV = [
   ["Writing", "/writing/"],
@@ -26,14 +26,14 @@ const buildDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 }).format(new Date());
 
-describe.each(Object.entries(BUILDS))("%s build", (_mode, dir) => {
+describe.each(Object.entries(BUILDS))("%s build", (mode, dir) => {
   const pages = filesWith(dir, [".html"]).map(([f, src]) => [f, parse(src), src]);
 
   it("has pages to check", () => {
     expect(pages.length).toBeGreaterThan(0);
   });
 
-  describe.each(pages.map(([f, doc, src]) => [f, doc, src]))("%s", (_file, doc, src) => {
+  describe.each(pages.map(([f, doc, src]) => [f, doc, src]))("%s", (file, doc, src) => {
     it("declares language, viewport and a title", () => {
       expect(doc.querySelector("html").getAttribute("lang")).toBe("en");
       expect(doc.querySelector('meta[name="viewport"]')).not.toBeNull();
@@ -72,12 +72,18 @@ describe.each(Object.entries(BUILDS))("%s build", (_mode, dir) => {
       ]);
     });
 
-    it("runs only the inline theme script, in the head", () => {
+    it("runs only the inline theme script, in the head, and search on the Writing pages", () => {
+      // The two places scripts are allowed: the theme script, and search.
       const scripts = doc.querySelectorAll("script");
-      expect(scripts).toHaveLength(1);
+      const search = SEARCH_PAGES[mode].includes(file);
+      expect(scripts).toHaveLength(search ? 2 : 1);
       expect(scripts[0].getAttribute("src")).toBeUndefined();
       expect(scripts[0].parentNode.tagName).toBe("HEAD");
       expect(scripts[0].innerHTML).toBe(HEAD_SCRIPT);
+      if (search) {
+        expect(scripts[1].toString()).toBe('<script type="module" src="/assets/js/search.js"></script>');
+        expect(scripts[1].parentNode.tagName).toBe("BODY");
+      }
     });
 
     it("runs the theme script before the stylesheet and any content loads", () => {
