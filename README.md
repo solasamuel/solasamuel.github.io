@@ -50,6 +50,7 @@ the build stops with a message naming any that are missing or invalid.
 ---
 title: The headline
 standfirst: One or two sentences under the headline.
+summary: One line for the writing list.
 date: 2027-01-09          # first published
 updated: 2027-01-09       # last meaningful change
 pillar: private-ai        # security | instruments | private-ai
