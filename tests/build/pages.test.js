@@ -8,6 +8,7 @@ import { page, text } from "../support/html.js";
 import { BUILDS } from "./paths.js";
 
 const BYLINE = "Sola Samuel, independent research";
+const EMAIL = "oluwasolasamuel@outlook.com";
 const projects = loadYaml(readFileSync("src/_data/projects.yml", "utf8"));
 
 // The design page's <main>, minus design-only notes, with all whitespace
@@ -17,7 +18,8 @@ function designText(name, dropNotes = []) {
   for (const el of main.querySelectorAll("p")) {
     if (dropNotes.some((note) => text(el).startsWith(note))) el.remove();
   }
-  return main.textContent.replace(/\s+/g, "");
+  // Placeholders in the design that have since been supplied.
+  return main.textContent.replaceAll("[email to be supplied]", EMAIL).replace(/\s+/g, "");
 }
 const builtText = (doc) => doc.querySelector("main").textContent.replace(/\s+/g, "");
 
@@ -165,7 +167,7 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
     it("gives contact details from the site data in a labelled aside", () => {
       const aside = doc.querySelector('aside[aria-label="Contact and skills"]');
       const links = aside.querySelectorAll(".contact-card a").map((a) => a.getAttribute("href"));
-      expect(links).toEqual(["mailto:[email to be supplied]", "https://github.com/solasamuel", "https://www.linkedin.com/in/sola-samuel-15a12918a"]);
+      expect(links).toEqual([`mailto:${EMAIL}`, "https://github.com/solasamuel", "https://www.linkedin.com/in/sola-samuel-15a12918a"]);
       expect(aside.querySelectorAll(".skills dt").map(text)).toEqual(["Languages", "Web", "Data", "Infrastructure"]);
     });
     it("states the location as the United Kingdom only", () => {
