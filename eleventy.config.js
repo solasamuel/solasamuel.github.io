@@ -4,6 +4,7 @@ import { renderChart } from "./lib/chart.js";
 import { renderInert, renderStatus, renderTable } from "./lib/components.js";
 import { escapeHtml } from "./lib/escape.js";
 import { validatePost } from "./lib/frontmatter.js";
+import { CONTENT_SECURITY_POLICY } from "./lib/csp.js";
 import { HEAD_SCRIPT } from "./lib/head-script.js";
 import { byMonth, logEntries, validateLog } from "./lib/log.js";
 import { readingMinutes } from "./lib/reading-time.js";
@@ -98,6 +99,7 @@ export default function (eleventyConfig) {
   // The theme script is written into every page exactly as lib/head-script.js
   // has it, so the hash in the security policy always matches.
   eleventyConfig.addShortcode("headScript", () => HEAD_SCRIPT);
+  eleventyConfig.addShortcode("contentSecurityPolicy", () => CONTENT_SECURITY_POLICY);
 
   // Post components. `chart` draws the table the post's front matter names;
   // `datatable` numbers tables in the order the front matter lists them.

@@ -16,6 +16,7 @@
     "test:e2e": "playwright test --pass-with-no-tests",
     "check": "npm run build && npm test && npm run test:e2e",
     "test:visual": "npm run build && sh scripts/visual.sh",
+    "social-image": "node scripts/social-image.js",
     "test:visual:update": "npm run build && sh scripts/visual.sh --update-snapshots"
   },
   "devDependencies": {

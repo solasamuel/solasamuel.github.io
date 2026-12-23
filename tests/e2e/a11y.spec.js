@@ -95,3 +95,119 @@ for (const path of PAGES) {
     expect(moving).toEqual([]);
   });
 }
+
+// The WCAG 1.4.12 test settings: text must stay readable, with nothing cut
+// off, when a reader widens line, letter, word and paragraph spacing.
+const TEXT_SPACING = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }`;
+
+/** Elements that hide part of their own content (scrolling boxes excepted). */
+const clipped = (page) =>
+  page.$$eval("body *", (els) =>
+    els
+      .filter((e) => e.getClientRects().length)
+      .filter((e) => {
+        const cs = getComputedStyle(e);
+        const hides = (o) => o === "hidden" || o === "clip";
+        return (hides(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) ||
+          (hides(cs.overflowY) && e.scrollHeight > e.clientHeight + 1);
+      })
+      .filter((e) => !(e.clientWidth <= 1 && e.clientHeight <= 1)) // visually hidden, read aloud
+      .map((e) => `${e.tagName.toLowerCase()}.${e.className} (${e.scrollWidth}×${e.scrollHeight} in ${e.clientWidth}×${e.clientHeight})`),
+  );
+
+const noPageScroll = async (page) => {
+  const { scroll, client } = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(scroll).toBeLessThanOrEqual(client);
+};
+
+for (const path of PAGES) {
+  for (const theme of THEMES.slice(0, 2)) {
+    test(`${path} passes axe at 390px, theme ${theme.name}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 900 });
+      await useTheme(page, theme);
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(summarise(violations)).toEqual([]);
+    });
+  }
+
+  test(`${path} reflows into 320px without scrolling sideways`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(path);
+    await noPageScroll(page);
+    expect(await clipped(page)).toEqual([]);
+  });
+
+  for (const width of WIDTHS) {
+    // The settings are added as a style tag, which the site's own policy
+    // rightly blocks; it is turned off for this check only.
+    test(`${path} keeps all its text with wider text spacing at ${width}px`, async ({ browser }) => {
+      const context = await browser.newContext({ bypassCSP: true });
+      const page = await context.newPage();
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await page.addStyleTag({ content: TEXT_SPACING });
+      await noPageScroll(page);
+      expect(await clipped(page)).toEqual([]);
+      await context.close();
+    });
+  }
+
+  test(`${path} skip link shows when focused and moves focus into the main content`, async ({ page }) => {
+    await page.goto(path);
+    await page.keyboard.press("Tab");
+    const skip = page.locator(".skip-link");
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    // The next stop is the first one after the start of the main content
+    // (in the footer, if the main content has no links).
+    const { at, expected } = await page.evaluate(() => {
+      const main = document.getElementById("main");
+      const stops = [...document.querySelectorAll("a[href], button, input, select, textarea, [tabindex='0']")]
+        .filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden");
+      const first = stops.find((e) => main.compareDocumentPosition(e) & (Node.DOCUMENT_POSITION_FOLLOWING | Node.DOCUMENT_POSITION_CONTAINED_BY));
+      return { at: document.activeElement.outerHTML.slice(0, 80), expected: first.outerHTML.slice(0, 80) };
+    });
+    expect(at).toBe(expected);
+  });
+
+  test(`${path} keeps focus outlines and box edges in forced colours`, async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.goto(path);
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+    expect(outline).not.toBe("none");
+    // Boxes drawn only with a background colour would vanish; each keeps a border.
+    const boxes = await page.$$eval(
+      ".scope, .limitations, .cite, .corrections, .data-table__scroll, .chart-frame, .code-block, .chip, .status, .pillar-card, .contact-card, .experiment, .instrument, .cite-box, .empty-state",
+      (els) => els.filter((e) => getComputedStyle(e).borderTopStyle === "none").map((e) => e.className),
+    );
+    expect(boxes).toEqual([]);
+  });
+}
+
+// axe needs scripts to run, so the page is served without its one inline
+// script instead: the same page a visitor with scripts off gets.
+test.describe("with the theme script removed", () => {
+  for (const path of PAGES) {
+    test(`${path} passes axe without its script`, async ({ page }) => {
+      await page.route(`**${path}`, async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace(/<script>[\s\S]*?<\/script>/g, "");
+        await route.fulfill({ response, body });
+      });
+      await page.goto(path);
+      await expect(page.locator("html")).not.toHaveClass(/\bjs\b/);
+      await expect(page.locator("[data-theme-toggle]")).toBeHidden();
+      const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(summarise(violations)).toEqual([]);
+    });
+  }
+});

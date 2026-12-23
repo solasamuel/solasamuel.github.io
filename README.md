@@ -24,6 +24,8 @@ npm run build:prod  # production build: drafts left out, fails on any placeholde
 npm test            # unit and build tests (Vitest)
 npm run test:e2e    # browser tests on the built site (Playwright, axe)
 npm run check       # build, then every test; this is what CI runs
+npm run test:visual # screenshot comparisons, in the same Linux image as CI (needs Docker)
+npm run social-image  # redraw the link-preview card after changing the site title or description
 ```
 
 ## Layout
@@ -136,6 +138,21 @@ oldest entry of that day, which is what the log feed points to. Adding entries
 on top never changes an existing link, but editing or deleting an old entry
 can. The build stops if an entry has a bad date, an empty text, a tag that is
 not one lower-case word, or is out of order.
+
+## Security policy and scripts
+
+Every page carries a Content Security Policy in a `<meta>` tag (GitHub Pages
+sets no headers): only the site's own files load, and the one inline script,
+the theme script in `lib/head-script.js`, is allowed by the hash of its text.
+The hash is worked out at build time in `lib/csp.js`, so editing the script
+needs no other change. Any other inline script, inline style or file from
+another host is blocked by the browser, and the tests fail if one is added.
+
+## Link previews and printing
+
+Every page names one site-wide preview card, `src/assets/social.png`, in its
+Open Graph tags. Posts print on white with navigation left out and link
+addresses written out, whichever theme is in use.
 
 ## Placeholders
 

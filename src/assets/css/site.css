@@ -1,5 +1,6 @@
 /* Sola Samuel, independent research: the one stylesheet.
-   Sections: 1 tokens, 2 fonts, 3 base, 4 layout, 5 components, 6 motion.
+   Sections: 1 tokens, 2 fonts, 3 base, 4 layout, 5 components, 6 motion,
+   7 print.
    Values follow the style sheet board in design/pages/style-sheet.html. */
 
 /* 1. Tokens ---------------------------------------------------------------
@@ -1786,5 +1787,214 @@ html:not(.js) .theme-toggle {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* 7. Print: posts on white paper, whichever theme is in use. Navigation and
+   controls are left out, link addresses are written out, and boxes, tables
+   and charts are not cut by a page break. */
+
+@media print {
+  :root,
+  :root[data-theme],
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --panel: #FFFFFF;
+    --ink: #000000;
+    --muted: #3A4A52;
+    --line: #B8C4CA;
+    --accent: #0B5563;
+    --soft: #EEF2F4;
+    --code: #FFFFFF;
+    --codeink: #000000;
+  }
+
+  @page {
+    margin: 16mm 18mm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .skip-link,
+  .site-nav,
+  .theme-toggle,
+  .rail__toc,
+  .site-footer__links,
+  .more-writing {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .site-header {
+    background: none;
+  }
+
+  .site-header__inner {
+    padding-block: 0 8pt;
+  }
+
+  .wordmark {
+    padding: 0;
+    font-size: 10pt;
+  }
+
+  .site-footer {
+    margin-top: 24pt;
+  }
+
+  /* The post's details in one row above the article. */
+  .post-layout {
+    padding-block: 16pt 0;
+    gap: 12pt;
+  }
+
+  .rail {
+    order: 0;
+    flex: 1 1 100%;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4pt 20pt;
+    font-size: 8.5pt;
+  }
+
+  .rail a {
+    padding: 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .post {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .title {
+    font-size: 22pt;
+  }
+
+  .post .lead {
+    margin-top: 10pt;
+    font-size: 13pt;
+  }
+
+  .prose h2 {
+    margin: 20pt 0 6pt;
+    font-size: 15pt;
+  }
+
+  .prose > h2:first-child {
+    margin-top: 20pt;
+  }
+
+  .prose p,
+  .prose ol,
+  .prose ul {
+    margin-bottom: 8pt;
+  }
+
+  .prose h2,
+  .references h2 {
+    break-after: avoid;
+  }
+
+  .prose p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .scope,
+  .limitations,
+  .chart-frame,
+  .data-table,
+  .code-block,
+  .cite,
+  .corrections {
+    break-inside: avoid;
+  }
+
+  /* Tables and code fit the page instead of scrolling. */
+  .data-table__scroll,
+  .code-block,
+  .code-block pre {
+    overflow: visible;
+  }
+
+  .code-block pre {
+    font-size: 9pt;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Printers leave out backgrounds, so dark bars become a rule under dark text. */
+  .code-block__lang,
+  .data-table thead th {
+    background: none;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  /* Boxes keep their text in step with the body text. */
+  .scope p,
+  .limitations p,
+  .corrections p,
+  .corrections__list,
+  .data-table table {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .scope__row,
+  .limitations {
+    padding: 8pt 12pt;
+  }
+
+  .data-table tbody th,
+  .data-table td {
+    padding: 6pt 12pt;
+  }
+
+  .cite p {
+    font-size: 9pt;
+  }
+
+  .references a,
+  .corrections a {
+    padding: 0;
+  }
+
+  .references ol {
+    font-size: 9.5pt;
+  }
+
+  /* Write out where each link goes; a page-internal link needs no address. */
+  .prose a[href^="http"]::after,
+  .references a[href^="http"]::after,
+  .cite a[href^="http"]::after,
+  .corrections a[href^="http"]::after {
+    content: " (" attr(href) ")";
+  }
+
+  .prose a[href^="/"]::after,
+  .references a[href^="/"]::after,
+  .cite a[href^="/"]::after,
+  .corrections a[href^="/"]::after {
+    content: " (solasamuel.github.io" attr(href) ")";
+  }
+
+  .prose a::after,
+  .references a::after,
+  .cite a::after,
+  .corrections a::after {
+    color: var(--muted);
+    overflow-wrap: anywhere;
   }
 }
