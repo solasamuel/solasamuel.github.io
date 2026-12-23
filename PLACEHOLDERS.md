@@ -1,7 +1,7 @@
 # Placeholders
 
 Everything on the site that is still unknown. Each item appears in the source
-as bracketed text such as `[corrections policy text to be supplied]`. A production build
+as bracketed text such as `[link to be supplied]`. A production build
 (`npm run build:prod`) fails while any of these is on a published page;
 draft posts are not published, so placeholders inside drafts do not block it.
 
@@ -14,7 +14,6 @@ These sit on pages that are published.
 | Placeholder | Where it appears | Needed |
 | --- | --- | --- |
 | `doi:[TO BE ISSUED]` (RAG Pipeline Inspector) | Work page cite block (projects data) | DOI once issued; none found in the repository |
-| `[corrections policy text to be supplied]` | /corrections/ | The Corrections page text; the design gives only its template |
 
 ## Inside the draft benchmark post (not published until the draft flag is removed)
 
@@ -36,6 +35,7 @@ Checked against GitHub on 22 Dec 2026.
 
 | Was | Now |
 | --- | --- |
+| `[corrections policy text to be supplied]` (/corrections/) | Drafted on 23 Dec 2026, in `src/pages/corrections.njk` |
 | `[email to be supplied]` (Home contact strip, About contact) | Supplied on 23 Dec 2026, in `src/_data/site.yml` |
 | CarbonStamp link | github.com/solasamuel/carbonstamp |
 | GitBrief and DebugBuddy link | github.com/solasamuel/gitbrief and github.com/solasamuel/debugbuddy |

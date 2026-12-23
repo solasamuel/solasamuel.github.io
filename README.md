@@ -163,7 +163,7 @@ switch and adding a custom domain.
 ## Placeholders
 
 Anything not yet known is written as bracketed text, for example
-`[corrections policy text to be supplied]`, and listed in `PLACEHOLDERS.md`. A production build
+`[link to be supplied]`, and listed in `PLACEHOLDERS.md`. A production build
 fails while a placeholder remains on a published page.
 
 ## Licence
