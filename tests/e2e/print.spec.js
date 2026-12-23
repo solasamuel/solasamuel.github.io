@@ -39,7 +39,7 @@ for (const path of POSTS) {
     });
 
     test("prints the address after each link that leaves the page", async ({ page }) => {
-      const links = await page.$$eval(".prose a[href], .references a[href], .cite a[href]", (as) =>
+      const links = await page.$$eval(".prose a[href], .references a[href], .cite a[href], .corrections a[href]", (as) =>
         as.map((a) => ({
           href: a.getAttribute("href"),
           after: getComputedStyle(a, "::after").content,
