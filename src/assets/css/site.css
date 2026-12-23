@@ -1245,7 +1245,7 @@ html:not(.js) .theme-toggle {
   font-weight: 700;
 }
 
-.post-item__claim {
+.post-item__summary {
   margin: 6px 0 0;
   font-size: 16px;
   line-height: 1.55;
