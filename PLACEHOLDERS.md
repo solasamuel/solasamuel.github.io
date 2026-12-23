@@ -9,9 +9,9 @@ Update this file whenever a placeholder is added or resolved.
 
 ## Blocking a production build
 
-These sit on pages that will be published.
+These sit on pages that are published.
 
-| Placeholder | Where it will appear | Needed |
+| Placeholder | Where it appears | Needed |
 | --- | --- | --- |
 | `[email to be supplied]` | Home contact strip, About contact (site data) | Contact email address |
 | `doi:[TO BE ISSUED]` (RAG Pipeline Inspector) | Work page cite block (projects data) | DOI once issued; none found in the repository |
