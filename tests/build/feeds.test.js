@@ -87,3 +87,39 @@ describe.each(Object.entries(BUILDS))("sitemap, %s build", (mode, dir) => {
     expect(locs.includes(POST)).toBe(mode !== "production");
   });
 });
+
+describe.each(Object.entries(BUILDS))("research log feed, %s build", (mode, dir) => {
+  const xml = read(dir, "log/feed.xml");
+  const rss = parser.parse(xml).rss;
+  const items = list(rss?.channel?.item);
+
+  it("is well-formed RSS 2.0 with a self link", () => {
+    expect(XMLValidator.validate(xml)).toBe(true);
+    expect(rss["@version"]).toBe("2.0");
+    const ch = rss.channel;
+    expect(ch.title).toBe("Research log · Sola Samuel, independent research");
+    expect(ch.link).toBe(`${SITE}/log/`);
+    expect(ch.description).toBe(
+      "A dated record of what was done and observed, written as it happens. Entries are not edited afterwards; mistakes are corrected in a later entry.",
+    );
+    expect(ch.language).toBe("en-gb");
+    expect(ch.lastBuildDate).toMatch(RFC822);
+    expect(ch["atom:link"]["@href"]).toBe(`${SITE}/log/feed.xml`);
+  });
+
+  it("has one item per entry, newest first, titled by date and tag and linked to its place on the year page", () => {
+    expect(items).toHaveLength(7);
+    const [first, , , , , , last] = items;
+    expect(first.title).toBe("22 Dec 2026 · #jalingo");
+    expect(first.description).toBe(
+      "First hat (the Archivist) runs under its own user account with a 300-token system prompt. First request through llmtap: 385 prompt tokens.",
+    );
+    expect(first.link).toBe(`${SITE}/log/2026/#log-2026-12-22-3`);
+    expect(first.guid["#text"]).toBe(first.link);
+    expect(first.guid["@isPermaLink"]).toBe("true");
+    expect(first.pubDate).toMatch(RFC822);
+    expect(first.pubDate).toContain("22 Dec 2026");
+    expect(last.link).toBe(`${SITE}/log/2026/#log-2026-12-20-1`);
+    expect(new Set(items.map((i) => i.link)).size).toBe(7);
+  });
+});
