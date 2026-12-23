@@ -154,3 +154,13 @@ describe.each(Object.entries(BUILDS))("%s build", (_mode, dir) => {
     },
   );
 });
+
+describe.each(Object.entries(BUILDS))("%s build, across pages", (_mode, dir) => {
+  it("gives every page its own title", () => {
+    const titles = filesWith(dir, [".html"]).map(([f, src]) => [f, text(parse(src).querySelector("title"))]);
+    const seen = new Map();
+    const repeats = titles.filter(([f, t]) => (seen.has(t) ? true : (seen.set(t, f), false)))
+      .map(([f, t]) => `${f} repeats "${t}" from ${seen.get(t)}`);
+    expect(repeats).toEqual([]);
+  });
+});
