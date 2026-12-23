@@ -58,6 +58,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addDataExtension("yml,yaml", (contents) => loadYaml(contents));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // The site icon sits at the root, where browsers and phones look for it.
+  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico", "src/apple-touch-icon.png": "apple-touch-icon.png" });
 
   // Posts: the build stops on invalid front matter, drafts included, and
   // drafts are left out of production builds entirely.

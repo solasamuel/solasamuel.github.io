@@ -17,6 +17,7 @@
     "test:linux": "npm run build && sh scripts/linux.sh",
     "check": "npm run build && npm test && npm run test:e2e",
     "test:visual": "npm run build && sh scripts/visual.sh",
+    "favicon": "node scripts/favicon.js",
     "social-image": "node scripts/social-image.js",
     "test:visual:update": "npm run build && sh scripts/visual.sh --update-snapshots=all"
   },

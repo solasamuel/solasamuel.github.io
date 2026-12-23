@@ -26,6 +26,7 @@ npm run test:e2e    # browser tests on the built site (Playwright, axe)
 npm run check       # build, then every test; this is what CI runs
 npm run test:linux  # every browser test in the same Linux image as CI (needs Docker); run before merging
 npm run test:visual # just the screenshot comparisons, in that image
+npm run favicon       # redraw the site icon after changing the wordmark or its colours
 npm run social-image  # redraw the link-preview cards (see "Link previews and printing")
 ```
 
@@ -160,6 +161,13 @@ fetches the index the first time someone searches. Without scripts the field
 is hidden and the full list stays. On these pages the security policy also
 allows the site's own scripts and `'wasm-unsafe-eval'`, which Pagefind's
 WebAssembly needs; it never allows `eval()` or inline code.
+
+## Site icon
+
+`src/favicon.ico` (16 and 32 pixels) and `src/apple-touch-icon.png` (180
+pixels) are "s/" from the wordmark, light on the ink colour with the slash in
+the accent. They are published at the root of the site and linked from every
+page. `npm run favicon` draws them.
 
 ## Link previews and printing
 
