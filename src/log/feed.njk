@@ -1,0 +1,25 @@
+---
+permalink: /log/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Research log · {{ site.title }}</title>
+<link>{{ site.url }}/log/</link>
+<description>A dated record of what was done and observed, written as it happens. Entries are not edited afterwards; mistakes are corrected in a later entry.</description>
+<language>en-gb</language>
+<lastBuildDate>{{ build.date | dateRfc822 }}</lastBuildDate>
+<atom:link href="{{ site.url }}/log/feed.xml" rel="self" type="application/rss+xml"/>
+{%- for entry in log | logEntries %}
+{%- set url = site.url + entry.url %}
+<item>
+<title>{{ entry.date | dateDisplay }} · #{{ entry.tag }}</title>
+<link>{{ url }}</link>
+<guid isPermaLink="true">{{ url }}</guid>
+<pubDate>{{ entry.date | dateRfc822 }}</pubDate>
+<description>{{ entry.text }}</description>
+</item>
+{%- endfor %}
+</channel>
+</rss>

@@ -22,10 +22,6 @@ export const REQUIRED_URLS = [
 ];
 
 export const PENDING = new Set([
-  // step 4
-  "/log/",
-  "/log/2026/",
-  "/log/feed.xml",
   // step 5
   "/research/",
   "/work/",

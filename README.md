@@ -131,6 +131,12 @@ first. Add an entry to the top of the current year's file:
 A new year needs a new file; its page `/log/<year>/` appears on the next
 build. Entries are not edited afterwards. Correct a mistake in a later entry.
 
+Each entry gets a link such as `/log/2026/#log-2026-12-22-1`, numbered from the
+oldest entry of that day, which is what the log feed points to. Adding entries
+on top never changes an existing link, but editing or deleting an old entry
+can. The build stops if an entry has a bad date, an empty text, a tag that is
+not one lower-case word, or is out of order.
+
 ## Placeholders
 
 Anything not yet known is written as bracketed text, for example

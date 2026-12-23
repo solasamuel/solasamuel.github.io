@@ -1,0 +1,11 @@
+---
+layout: layouts/log.njk
+description: A dated record of what was done and observed, written as it happens.
+pagination:
+  data: logYears
+  size: 1
+  alias: logYear
+permalink: "/log/{{ logYear }}/"
+eleventyComputed:
+  title: "Research log: {{ logYear }}"
+---

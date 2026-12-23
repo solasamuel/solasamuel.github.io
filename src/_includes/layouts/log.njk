@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+feed:
+  url: /log/feed.xml
+  title: Research log
+---
+{%- from "components/log-entry.njk" import logEntry -%}
+{%- set entries = log | logEntries(logYear) -%}
+<main id="main" class="wrap page">
+<div class="log-page">
+<h1 class="title">Research log</h1>
+<p class="page-intro">A dated record of what was done and observed, written as it happens. Entries are not edited afterwards; mistakes are corrected in a later entry.</p>
+<nav class="filters filters--mono" aria-label="Years">
+{%- for y in logYears %}
+<a class="filter" href="/log/{{ y }}/"{% if logYear == y %} aria-current="page"{% endif %}>{{ y }}</a>
+{%- endfor %}
+</nav>
+{%- for month in entries | byMonth %}
+<h2 class="log-month">{{ month.label }}</h2>
+<ol class="log-list log-list--page">
+{%- for entry in month.entries %}{{ logEntry(entry) }}{% endfor %}
+</ol>
+{%- endfor %}
+<p class="list-count">{{ entries.length | plural("entry", "entries") }} · <a class="target target--flush" href="/log/feed.xml">RSS feed for the log</a></p>
+</div>
+</main>

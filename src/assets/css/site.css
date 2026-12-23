@@ -654,6 +654,49 @@ html:not(.js) .theme-toggle {
   color: var(--muted);
 }
 
+/* Log page: the full list, with tags */
+.log-page {
+  max-width: 860px;
+}
+
+.log-page .page-intro {
+  max-width: none;
+}
+
+.log-month {
+  margin: 40px 0 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.log-list--page {
+  border-bottom: 1px solid var(--line);
+}
+
+.log-list--page .log-entry {
+  gap: 2px 24px;
+  padding: 14px 0;
+}
+
+.log-list--page .log-entry__date {
+  flex: 0 0 72px;
+  padding-top: 2px;
+}
+
+.log-list--page .log-entry p {
+  flex: 1 1 360px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.log-list--page .log-entry__tag {
+  flex: 0 0 96px;
+  padding-top: 5px;
+}
+
 .log-entry--full {
   gap: 4px 24px;
   padding: 14px 0;
@@ -1196,6 +1239,15 @@ html:not(.js) .theme-toggle {
 .filter[aria-current] {
   background: var(--ink);
   color: var(--bg);
+}
+
+.filters--mono {
+  margin-top: 32px;
+}
+
+.filters--mono .filter {
+  font-family: var(--mono);
+  font-size: 14px;
 }
 
 .filter__count {

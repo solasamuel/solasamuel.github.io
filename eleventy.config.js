@@ -1,10 +1,11 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { load as loadYaml } from "js-yaml";
 import { renderChart } from "./lib/chart.js";
 import { renderInert, renderStatus, renderTable } from "./lib/components.js";
 import { escapeHtml } from "./lib/escape.js";
 import { validatePost } from "./lib/frontmatter.js";
 import { HEAD_SCRIPT } from "./lib/head-script.js";
+import { byMonth, logEntries, validateLog } from "./lib/log.js";
 import { readingMinutes } from "./lib/reading-time.js";
 
 const PRODUCTION = process.env.ELEVENTY_ENV === "production";
@@ -153,10 +154,21 @@ export default function (eleventyConfig) {
   });
 
   // All log entries, newest year first, each year's file order kept.
-  eleventyConfig.addFilter("logEntries", (log) =>
-    Object.keys(log ?? {})
-      .sort((a, b) => b.localeCompare(a))
-      .flatMap((year) => log[year]),
+  // Research log entries, newest first, optionally one year's. Home uses
+  // this on every build, so a mistake in the log data stops the build.
+  eleventyConfig.addFilter("logEntries", (log, year) => {
+    const errors = validateLog(log);
+    if (errors.length) throw new Error(`Invalid research log data:\n  - ${errors.join("\n  - ")}`);
+    return logEntries(log, year);
+  });
+  eleventyConfig.addFilter("byMonth", byMonth);
+
+  // The years that have a log file, newest first, for the year pages.
+  eleventyConfig.addGlobalData("logYears", () =>
+    readdirSync("src/_data/log")
+      .filter((f) => /^\d{4}\.ya?ml$/.test(f))
+      .map((f) => f.slice(0, 4))
+      .sort((a, b) => b.localeCompare(a)),
   );
 
   // Projects that appear in Home's "Also built" list, in their set order.
