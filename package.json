@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "build:prod": "ELEVENTY_ENV=production eleventy && node scripts/prod-guard.js _site",
+    "build:prod": "rm -rf _site && ELEVENTY_ENV=production eleventy && node scripts/prod-guard.js _site",
     "test": "vitest run",
     "test:e2e": "playwright test --pass-with-no-tests",
     "check": "npm run build && npm test && npm run test:e2e",
