@@ -1,6 +1,6 @@
 {#- How to cite a post. Only shown when the post has a DOI. -#}
 {% macro citeBlock(title, date, doi) %}
-<section class="cite" aria-label="Cite this">
+<section class="cite" aria-label="Cite this" data-pagefind-ignore>
 <h2 class="label">Cite this</h2>
 <p>Samuel, S. ({{ date | year }}). {{ title }}. doi:<a href="https://doi.org/{{ doi }}">{{ doi }}</a></p>
 </section>

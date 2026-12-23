@@ -294,6 +294,11 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
+/* Hidden content stays hidden, whatever display a class gives it. */
+[hidden] {
+  display: none !important;
+}
+
 /* Without scripts the button could do nothing, so it is not shown. */
 html:not(.js) .theme-toggle {
   display: none;
@@ -1665,6 +1670,68 @@ html:not(.js) .theme-toggle {
 
 
 /* Pillar filter */
+/* Pillar filter and search, side by side, wrapping on a narrow page. */
+.writing-tools {
+  margin: 36px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.writing-tools .filters {
+  margin: 0;
+}
+
+.search {
+  flex: 0 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Without scripts search cannot run, so the field is not shown. */
+html:not(.js) .search {
+  display: none;
+}
+
+.search__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+}
+
+.search__input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.search__status {
+  margin: 24px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.search__status:empty {
+  margin: 0;
+}
+
+/* Matching words in a result: bold, not only a colour. */
+.post-item__summary mark {
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .filters {
   margin: 36px 0 0;
   display: flex;

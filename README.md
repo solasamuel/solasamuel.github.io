@@ -6,7 +6,7 @@ from Nunjucks templates and Markdown, and published with GitHub Pages.
 
 The output is plain HTML and CSS. There is no server code, no client-side
 framework and no request to any other host when a page is viewed. Every page
-works with JavaScript turned off.
+works with JavaScript turned off; search on the Writing pages needs it.
 
 ## Requirements
 
@@ -148,6 +148,18 @@ the theme script in `lib/head-script.js`, is allowed by the hash of its text.
 The hash is worked out at build time in `lib/csp.js`, so editing the script
 needs no other change. Any other inline script, inline style or file from
 another host is blocked by the browser, and the tests fail if one is added.
+
+## Search
+
+The Writing pages have a search field, from a [Pagefind](https://pagefind.app/)
+index of the published posts that every build writes to `_site/pagefind/`
+(see `lib/search-index.js`). Only posts are indexed, and with no published
+post there is no index and no field. The field is run by
+`src/assets/js/search.js`, the only script besides the theme script; it
+fetches the index the first time someone searches. Without scripts the field
+is hidden and the full list stays. On these pages the security policy also
+allows the site's own scripts and `'wasm-unsafe-eval'`, which Pagefind's
+WebAssembly needs; it never allows `eval()` or inline code.
 
 ## Link previews and printing
 

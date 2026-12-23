@@ -19,3 +19,8 @@ export function listFiles(dir) {
   walk(dir);
   return out.sort();
 }
+
+// Pages with the search field: the Writing pages, once anything is published
+// (the development build has the draft post; production has no posts yet).
+const WRITING_PAGES = ["writing/index.html", "writing/instruments/index.html", "writing/private-ai/index.html", "writing/security/index.html"];
+export const SEARCH_PAGES = { development: WRITING_PAGES, production: [] };

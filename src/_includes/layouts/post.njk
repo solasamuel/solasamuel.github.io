@@ -42,7 +42,12 @@ layout: layouts/base.njk
 </nav>
 {%- endif %}
 </aside>
-<main id="main" class="post">
+<main id="main" class="post" data-pagefind-body data-pagefind-filter="pillar:{{ pillar }}">
+{#- Details shown with a search result; empty, so they add nothing to the text. #}
+<span hidden data-pagefind-meta="date:{{ date | dateDisplay }}"></span>
+<span hidden data-pagefind-meta="iso:{{ date | dateIso }}"></span>
+<span hidden data-pagefind-meta="format:{{ format }}"></span>
+<span hidden data-pagefind-meta="pillar:{{ pillarInfo.short }}"></span>
 <h1 class="title">{{ title }}</h1>
 <p class="lead">{{ standfirst }}</p>
 <p class="post__byline">{{ site.byline }}</p>

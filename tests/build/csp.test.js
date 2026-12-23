@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { parse } from "node-html-parser";
 import { filesWith } from "../support/html.js";
-import { BUILDS } from "./paths.js";
+import { BUILDS, SEARCH_PAGES } from "./paths.js";
 
 // The security policy is a meta tag, as GitHub Pages sets no headers for us.
 // It allows the site's own files and, of inline scripts, only the theme
@@ -19,10 +19,10 @@ const directives = (policy) =>
       .map(([name, ...sources]) => [name, sources]),
   );
 
-describe.each(Object.entries(BUILDS))("%s build", (_mode, dir) => {
+describe.each(Object.entries(BUILDS))("%s build", (mode, dir) => {
   const pages = filesWith(dir, [".html"]).map(([f, src]) => [f, parse(src)]);
 
-  describe.each(pages)("%s", (_file, doc) => {
+  describe.each(pages)("%s", (file, doc) => {
     const metas = doc.querySelectorAll('meta[http-equiv="Content-Security-Policy"]');
     const policy = directives(metas[0]?.getAttribute("content") ?? "");
 
@@ -42,10 +42,19 @@ describe.each(Object.entries(BUILDS))("%s build", (_mode, dir) => {
       expect(policy["default-src"]).toEqual(["'self'"]);
     });
 
-    it("allows each inline script by its hash, and no other script", () => {
-      const hashes = doc.querySelectorAll("script").map((s) => sha256(s.innerHTML));
-      expect(hashes.length).toBeGreaterThan(0);
-      expect(policy["script-src"]).toEqual(hashes);
+    it("allows each inline script by its hash, and only search pages any other script", () => {
+      const inline = doc.querySelectorAll("script:not([src])").map((s) => sha256(s.innerHTML));
+      expect(inline.length).toBeGreaterThan(0);
+      // Search loads the site's own script and Pagefind's WebAssembly index
+      // reader; WebAssembly needs 'wasm-unsafe-eval' (not 'unsafe-eval').
+      const search = SEARCH_PAGES[mode].includes(file) ? ["'self'", "'wasm-unsafe-eval'"] : [];
+      expect(policy["script-src"]).toEqual([...inline, ...search]);
+    });
+
+    it("never allows eval or inline code", () => {
+      const sources = Object.values(policy).flat();
+      expect(sources).not.toContain("'unsafe-eval'");
+      expect(sources).not.toContain("'unsafe-inline'");
     });
 
     it("blocks plugins and stops the base address or form targets being changed", () => {
