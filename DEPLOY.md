@@ -63,8 +63,8 @@ than `on`. To take the site down, use **Pages → Unpublish site**.
 4. When the DNS check passes, tick **Enforce HTTPS** (the certificate can
    take up to a day).
 5. **Change the site to the new address** (a code change, tested like any
-   other): `url` in `src/_data/site.yml`; redraw the preview card with
-   `npm run social-image`; the address written after printed links in
+   other): `url` in `src/_data/site.yml`; redraw the preview cards with
+   `npm run social-image` (a production build stops until you do); the address written after printed links in
    `src/assets/css/site.css`; and the tests that name
    `solasamuel.github.io` (`tests/build/site.test.js`, `links.test.js`,
    `feeds.test.js` and `tests/e2e/print.spec.js`). Feeds, the sitemap, canonical links and
