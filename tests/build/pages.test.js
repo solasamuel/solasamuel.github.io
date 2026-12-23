@@ -137,6 +137,12 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
       });
     });
 
+    it("keeps text after a # in the project data", () => {
+      expect(text(main.querySelector("#n8n-anthropic-node .project-row__what"))).toBe(
+        "Proposed a fix for a regression affecting adaptive thinking (issue #28635).",
+      );
+    });
+
     it("says plainly that the contributions were not merged", () => {
       for (const row of main.querySelectorAll('ul[aria-labelledby="contributions-h"] li')) {
         expect(text(row)).toContain("Not merged");
