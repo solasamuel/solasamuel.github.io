@@ -789,6 +789,10 @@ html:not(.js) .theme-toggle {
   font-size: 14px;
 }
 
+.contact-card__links a {
+  padding-block: 12px;
+}
+
 .skills dl {
   margin: 0;
 }
