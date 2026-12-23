@@ -1,8 +1,10 @@
+{#- Search runs on pages that ask for it (the Writing pages), once there is a post to find. -#}
+{%- set searchOn = search and collections.posts.length -%}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="{% contentSecurityPolicy %}">
+<meta http-equiv="Content-Security-Policy" content="{% contentSecurityPolicy searchOn %}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>{% headScript %}</script>
 {%- if noindex %}
@@ -62,5 +64,8 @@
 </nav>
 </div>
 </footer>
+{%- if searchOn %}
+<script type="module" src="/assets/js/search.js"></script>
+{%- endif %}
 </body>
 </html>

@@ -1,7 +1,7 @@
 {#- Corrections made to a post, dated, or a note that there are none. -#}
 {% macro correctionsNote(corrections) %}
 {%- set list = corrections or [] %}
-<section class="corrections" aria-label="Corrections">
+<section class="corrections" aria-label="Corrections" data-pagefind-ignore>
 <h2 class="label">Corrections · {{ list.length }}</h2>
 {%- if list.length %}
 <ol class="corrections__list">

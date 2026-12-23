@@ -4,7 +4,8 @@ import { renderChart } from "./lib/chart.js";
 import { renderInert, renderStatus, renderTable } from "./lib/components.js";
 import { escapeHtml } from "./lib/escape.js";
 import { validatePost } from "./lib/frontmatter.js";
-import { CONTENT_SECURITY_POLICY } from "./lib/csp.js";
+import { contentSecurityPolicy } from "./lib/csp.js";
+import { buildSearchIndex } from "./lib/search-index.js";
 import { HEAD_SCRIPT } from "./lib/head-script.js";
 import { byMonth, logEntries, validateLog } from "./lib/log.js";
 import { readingMinutes } from "./lib/reading-time.js";
@@ -99,7 +100,14 @@ export default function (eleventyConfig) {
   // The theme script is written into every page exactly as lib/head-script.js
   // has it, so the hash in the security policy always matches.
   eleventyConfig.addShortcode("headScript", () => HEAD_SCRIPT);
-  eleventyConfig.addShortcode("contentSecurityPolicy", () => CONTENT_SECURITY_POLICY);
+  eleventyConfig.addShortcode("contentSecurityPolicy", (search) => contentSecurityPolicy({ search: !!search }));
+
+  // The search index, from the posts just written.
+  // (`directories.output` follows --output; `dir.output` does not.)
+  eleventyConfig.on("eleventy.after", async ({ directories, results }) => {
+    const posts = results.filter((r) => r.inputPath.includes("/writing/posts/") && r.url);
+    await buildSearchIndex(directories.output, posts);
+  });
 
   // Post components. `chart` draws the table the post's front matter names;
   // `datatable` numbers tables in the order the front matter lists them.
