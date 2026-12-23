@@ -735,13 +735,20 @@ html:not(.js) .theme-toggle {
 }
 
 .project-row__links {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   font-family: var(--mono);
   font-size: 13px;
+}
+
+/* A long repository address breaks rather than widen a narrow screen. */
+.project-row__links a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* About */
