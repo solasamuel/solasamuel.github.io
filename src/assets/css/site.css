@@ -1934,7 +1934,9 @@ html:not(.js) .theme-toggle {
     overflow-wrap: anywhere;
   }
 
-  .code-block__lang {
+  /* Printers leave out backgrounds, so dark bars become a rule under dark text. */
+  .code-block__lang,
+  .data-table thead th {
     background: none;
     color: var(--ink);
     border-bottom: 1px solid var(--ink);
