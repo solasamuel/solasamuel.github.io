@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+title: Work
+description: Open tools and contributions.
+permalink: /work/
+---
+{%- macro projectRow(p) %}
+<li class="project-row" id="{{ p.id }}">
+<div class="project-row__name">
+<h3>{{ p.name }}</h3>
+<p class="project-row__meta">{{ p.meta }}</p>
+</div>
+<div class="project-row__body">
+<p class="project-row__what">{{ p.what }}</p>
+<p class="project-row__how">{{ p.how }}</p>
+</div>
+<p class="project-row__links">
+{%- for l in (p.links or [p.link]) %}
+<a class="target" href="{{ l.url }}">{{ l.label }}</a>
+{%- endfor %}
+</p>
+</li>
+{%- endmacro -%}
+<main id="main" class="wrap page">
+<h1 class="title">Work</h1>
+<p class="page-intro page-intro--wide">Open tools and contributions. In each, the model's instruction is treated as a soft control, and a parser, a type or a gate as the real one.</p>
+<h2 class="section-title">Research instruments</h2>
+<div class="instruments-full">
+{%- for p in projects.instruments %}
+<article class="instrument" id="{{ p.id }}">
+<div class="instrument__head">
+<h3>{{ p.name }}</h3>
+<span class="instrument__status">{{ p.status }}</span>
+</div>
+<div class="instrument__cols">
+<div class="instrument__col">
+<div class="label">What it does</div>
+<p>{{ p.does }}</p>
+</div>
+<div class="instrument__col">
+<div class="label">The decision that matters</div>
+<p>{{ p.decision }}</p>
+</div>
+</div>
+<p class="instrument__foot"><span class="instrument__stack">{{ p.stack }}</span> <a class="target" href="{{ p.link.url }}">{{ p.link.label }}</a></p>
+<section class="cite-box" aria-label="Cite {{ p.name }}">
+<div class="label">Cite this</div>
+<p>{{ p.cite }}</p>
+</section>
+</article>
+{%- endfor %}
+</div>
+<h2 class="section-title" id="other-h">Other open-source projects</h2>
+<ul class="project-list" aria-labelledby="other-h">
+{%- for p in projects.other %}{{ projectRow(p) }}{% endfor %}
+</ul>
+<h2 class="section-title" id="contributions-h">Contributions to other projects</h2>
+<ul class="project-list" aria-labelledby="contributions-h">
+{%- for p in projects.contributions %}{{ projectRow(p) }}{% endfor %}
+</ul>
+</main>

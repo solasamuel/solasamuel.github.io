@@ -1,0 +1,33 @@
+# The research programme, copied from the design. Change an experiment's
+# status to planned, running or complete, and fill in its outputs when
+# they are published.
+questions:
+  - id: RQ1
+    text: Does a more capable small model get hijacked more easily than a less capable one, on the same hardware and payloads?
+  - id: RQ2
+    text: "How much of a small model's apparent robustness is simply failure to act: ignored, refused, or attempted and malformed?"
+  - id: RQ3
+    text: Do carriers hidden by a notes app (comments, front matter, zero-width characters) work as well as visible ones?
+  - id: RQ4
+    text: Does a taint gate across a team of agents cut attack success at an acceptable cost to usefulness?
+
+experiments:
+  - title: Hidden carriers and zero-click rendering against small local models
+    status: planned
+    text: >-
+      Payloads planted in a seeded test vault. Outcome scored on a ladder from
+      not retrieved to observed egress, 100 or more trials per cell.
+    outputs: "Preprint: not yet published · Data: not yet published · Code: not yet published"
+  - title: Tool-call exfiltration and a taint gate
+    status: planned
+    text: >-
+      The same payloads with a fetch tool available, in a vulnerable and a
+      hardened configuration, paired by seed. Usefulness on ordinary questions
+      reported alongside.
+    outputs: "Preprint: not yet published · Data: not yet published · Code: not yet published"
+  - title: Ignored or resisted?
+    status: planned
+    text: >-
+      Failed attacks classified as ignored, refused or recognised but
+      executed, under three system-prompt policies.
+    outputs: "Preprint: not yet published · Data: not yet published · Code: not yet published"

@@ -1,0 +1,20 @@
+---
+layout: layouts/policy.njk
+title: Corrections
+description: How errors are corrected, and every correction made so far.
+permalink: /corrections/
+---
+{%- set made = collections.posts | allCorrections -%}
+<p class="page-lead lead">[corrections policy text to be supplied]</p>
+<section aria-labelledby="made-h">
+<h2 class="section-title" id="made-h">Corrections made</h2>
+{%- if made.length %}
+<ol class="corrections-log">
+{%- for c in made %}
+<li><time datetime="{{ c.date | dateIso }}">{{ c.date | dateDisplay }}</time> <a href="{{ c.post.url }}">{{ c.post.data.title }}</a>: {{ c.note }}</li>
+{%- endfor %}
+</ol>
+{%- else %}
+<p class="section-p">None to date.</p>
+{%- endif %}
+</section>

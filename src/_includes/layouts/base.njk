@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>{% headScript %}</script>
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
 <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ description or site.description }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">

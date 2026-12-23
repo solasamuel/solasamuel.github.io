@@ -12,9 +12,11 @@ const projects = loadYaml(readFileSync("src/_data/projects.yml", "utf8"));
 
 // The design page's <main>, minus design-only notes, with all whitespace
 // removed: the layout's line breaks differ, the words must not.
-function designText(name, drop = []) {
+function designText(name, dropNotes = []) {
   const main = parse(readFileSync(`design/pages/${name}.html`, "utf8")).querySelector("main");
-  for (const sel of drop) for (const el of main.querySelectorAll(sel)) el.remove();
+  for (const el of main.querySelectorAll("p")) {
+    if (dropNotes.some((note) => text(el).startsWith(note))) el.remove();
+  }
   return main.textContent.replace(/\s+/g, "");
 }
 const builtText = (doc) => doc.querySelector("main").textContent.replace(/\s+/g, "");
@@ -47,7 +49,7 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
     if (design) {
       it("has the design's text, word for word", () => {
         // The Disclosure design ends with a note to the builder, not content.
-        const drop = design === "disclosure" ? ["main > div > p:last-child"] : [];
+        const drop = design === "disclosure" ? ["The Corrections page uses this same template."] : [];
         expect(builtText(doc)).toBe(designText(design, drop));
       });
     }

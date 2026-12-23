@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+title: Research
+description: "One question for 2027: when an assistant reads private notes and can reach the network, how reliably can text hidden in those notes make it send data out, and what stops it?"
+permalink: /research/
+---
+<main id="main" class="wrap page">
+<div class="research">
+<h1 class="title">Research</h1>
+<p class="page-lead page-lead--tight">One question for 2027: when an assistant reads private notes and can reach the network, how reliably can text hidden in those notes make it send data out, and what stops it?</p>
+<section class="method" aria-label="How the work is done">
+<p class="label">How the work is done</p>
+<ul>
+<li>Hypotheses, sample sizes and analyses are registered before any data exists.</li>
+<li>Null and unflattering results are published in the same form as positive ones.</li>
+<li>Every test runs on my own systems with synthetic data. Nothing is tested on anyone else's.</li>
+<li>Flaws in third-party software are reported privately first. See the <a href="/disclosure/">disclosure policy</a>.</li>
+</ul>
+</section>
+<h2 class="section-title">Questions</h2>
+<ol class="questions">
+{%- for q in research.questions %}
+<li><span class="questions__id">{{ q.id }}</span> <span>{{ q.text }}</span></li>
+{%- endfor %}
+</ol>
+<h2 class="section-title">Experiments</h2>
+<p class="status-key">Status key: {% status "planned" %} {% status "running" %} {% status "complete" %}</p>
+<div class="experiments">
+{%- for e in research.experiments %}
+<article class="experiment">
+<div class="experiment__side">
+<p class="label">Experiment {{ loop.index }}</p>
+{% status e.status %}
+</div>
+<div class="experiment__body">
+<h3>{{ e.title }}</h3>
+<p>{{ e.text }}</p>
+<p class="experiment__outputs">{{ e.outputs }}</p>
+</div>
+</article>
+{%- endfor %}
+</div>
+<h2 class="section-title">Instruments</h2>
+<p class="instruments-note">The experiments are run with <a href="/work/#rag-pipeline-inspector">RAG Pipeline Inspector</a> and <a href="/work/#llmtap">llmtap</a>, against JALINGO, a private assistant built as the test target.</p>
+</div>
+</main>

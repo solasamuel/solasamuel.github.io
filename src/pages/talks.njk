@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: Talks
+description: Talks, with the date, the event, slides and a link to the recording.
+permalink: /talks/
+---
+{%- from "components/empty-state.njk" import emptyState -%}
+<main id="main" class="wrap page">
+<div class="narrow">
+<h1 class="title">Talks</h1>
+<h2 class="section-title">Upcoming</h2>
+{{ emptyState("No public talks yet.", "Talks will be listed here with the date, the event, slides and a link to the recording.") }}
+<h2 class="section-title">I can speak about</h2>
+<ul class="plain-list">
+<li>Testing a RAG pipeline before someone else does</li>
+<li>Regression-testing prompts against recorded traffic</li>
+<li>Running a private AI assistant on old hardware, and what it costs</li>
+</ul>
+<p class="after-list">To invite me, use the contact details on the <a href="/about/">About page</a>.</p>
+</div>
+</main>
