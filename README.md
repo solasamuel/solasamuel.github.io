@@ -24,7 +24,8 @@ npm run build:prod  # production build: empties _site, leaves drafts out, fails 
 npm test            # unit and build tests (Vitest)
 npm run test:e2e    # browser tests on the built site (Playwright, axe)
 npm run check       # build, then every test; this is what CI runs
-npm run test:visual # screenshot comparisons, in the same Linux image as CI (needs Docker)
+npm run test:linux  # every browser test in the same Linux image as CI (needs Docker); run before merging
+npm run test:visual # just the screenshot comparisons, in that image
 npm run social-image  # redraw the link-preview card after changing the site title or description
 ```
 
