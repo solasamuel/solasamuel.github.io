@@ -99,8 +99,9 @@ describe.each(Object.entries(BUILDS))("home page, %s build", (_mode, dir) => {
   it("ends with the contact strip", () => {
     const strip = doc.querySelector(".contact-strip");
     expect(text(strip)).toContain("Open to collaboration, review and speaking.");
+    expect(strip.querySelector("a").getAttribute("href")).toBe("mailto:oluwasolasamuel@outlook.com");
     expect(strip.querySelectorAll("a").map((a) => text(a))).toEqual([
-      "[email to be supplied]", "github.com/solasamuel", "LinkedIn",
+      "oluwasolasamuel@outlook.com", "github.com/solasamuel", "LinkedIn",
     ]);
   });
 
