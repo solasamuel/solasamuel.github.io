@@ -98,9 +98,21 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
       ]);
     });
 
+    it("describes RAG Pipeline Inspector at version 1.0.1", () => {
+      const card = main.querySelector("#rag-pipeline-inspector");
+      expect(text(card.querySelector(".instrument__status"))).toBe("MIT · version 1.0.1");
+      expect(text(card)).toContain(
+        "Shows what a RAG pipeline retrieved, the exact prompt built, and which chunk each sentence of the answer came from. Connects to vector stores or to a remote retrieval pipeline, and generates with a hosted or a local model. About 17,000 lines, 346 test cases; searches 10,000 vectors of 1,024 dimensions in 15 ms at the 95th percentile.",
+      );
+      expect(text(card)).toContain(
+        "Retrieved text is treated as untrusted. Injection content is displayed and never acted on, and the tool listens on the local machine only by default. A local-only mode refuses every public endpoint. Accessibility is checked to WCAG 2.2 AAA.",
+      );
+      expect(text(main)).not.toMatch(/release 0\.1\.0|version 0\.1\.0|177 test/);
+    });
+
     it("cites RAG Pipeline Inspector without a DOI until one is issued", () => {
       const cite = main.querySelector('#rag-pipeline-inspector section[aria-label^="Cite"] p');
-      expect(text(cite)).toBe("Samuel, S. RAG Pipeline Inspector, version 0.1.0.");
+      expect(text(cite)).toBe("Samuel, S. RAG Pipeline Inspector, version 1.0.1.");
       expect(text(main)).not.toMatch(/doi:\s*\[/i);
     });
 

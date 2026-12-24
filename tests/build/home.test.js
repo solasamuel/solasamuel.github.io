@@ -63,15 +63,15 @@ describe.each(Object.entries(BUILDS))("home page, %s build", (_mode, dir) => {
   it("shows the three newest log entries from the log data, with full dates", () => {
     const entries = section("log-h").querySelectorAll(".log-entry");
     expect(entries.map((e) => text(e.querySelector("p")))).toEqual(log2026.slice(0, 3).map((e) => e.text));
-    expect(text(entries[0].querySelector("time"))).toBe("22 Dec 2026");
-    expect(entries[0].querySelector("time").getAttribute("datetime")).toBe("2026-12-22");
+    expect(text(entries[0].querySelector("time"))).toBe("24 Dec 2026");
+    expect(entries[0].querySelector("time").getAttribute("datetime")).toBe("2026-12-24");
     expect(section("log-h").querySelector('a[href="/log/"]')).not.toBeNull();
   });
 
   it("lists the two research instruments", () => {
     const items = section("instruments-h").querySelectorAll(".work-card");
     expect(items.map((i) => [text(i.querySelector("h3")), text(i.querySelector(".work-card__meta"))])).toEqual([
-      ["RAG Pipeline Inspector", "TypeScript · MIT · 0.1.0"],
+      ["RAG Pipeline Inspector", "TypeScript · MIT · 1.0.1"],
       ["llmtap", "Go · release pending"],
     ]);
   });
