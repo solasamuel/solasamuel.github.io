@@ -9,7 +9,7 @@ describe("findForbidden", () => {
     const copy = [
       "Sola Samuel, independent research · United Kingdom",
       "A browser extension estimating per-page carbon emissions entirely client-side.",
-      "About 17,000 lines, 177 test cases; searches 10,000 vectors of 1,024 dimensions in 15 ms.",
+      "About 17,000 lines, 346 test cases; searches 10,000 vectors of 1,024 dimensions in 15 ms.",
       "Open to collaboration, review and speaking.",
       "Fixed a regression affecting adaptive thinking (issue #28635).",
       "one 8 GB DDR4-1866 module in channel A; 6.7 GiB visible",

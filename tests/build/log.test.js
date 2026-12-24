@@ -47,6 +47,12 @@ describe.each(Object.entries(BUILDS))("research log, %s build", (mode, dir) => {
     it("gives every entry a stable id to link to", () => {
       const ids = main.querySelectorAll("li.log-entry").map((e) => e.getAttribute("id"));
       expect(ids).toEqual([
+        "log-2026-12-24-2",
+        "log-2026-12-24-1",
+        "log-2026-12-23-4",
+        "log-2026-12-23-3",
+        "log-2026-12-23-2",
+        "log-2026-12-23-1",
         "log-2026-12-22-3",
         "log-2026-12-22-2",
         "log-2026-12-22-1",
@@ -58,7 +64,7 @@ describe.each(Object.entries(BUILDS))("research log, %s build", (mode, dir) => {
     });
 
     it("counts the entries and links the log feed, also from the head", () => {
-      expect(text(main.querySelector(".list-count"))).toBe("7 entries · RSS feed for the log");
+      expect(text(main.querySelector(".list-count"))).toBe("13 entries · RSS feed for the log");
       expect(main.querySelector('.list-count a[href="/log/feed.xml"]')).not.toBeNull();
       const alt = doc.querySelector('link[rel="alternate"][href="/log/feed.xml"]');
       expect(alt?.getAttribute("type")).toBe("application/rss+xml");

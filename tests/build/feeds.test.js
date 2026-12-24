@@ -108,18 +108,19 @@ describe.each(Object.entries(BUILDS))("research log feed, %s build", (mode, dir)
   });
 
   it("has one item per entry, newest first, titled by date and tag and linked to its place on the year page", () => {
-    expect(items).toHaveLength(7);
-    const [first, , , , , , last] = items;
-    expect(first.title).toBe("22 Dec 2026 · #jalingo");
+    expect(items).toHaveLength(13);
+    const [first] = items;
+    const last = items.at(-1);
+    expect(first.title).toBe("24 Dec 2026 · #llmtap");
     expect(first.description).toBe(
-      "First hat (the Archivist) runs under its own user account with a 300-token system prompt. First request through llmtap: 385 prompt tokens.",
+      "llmtap redeployed on the server at commit 2659475. Requests now carry an agent label, and a streamed reply with no usage figures is stored as unknown, not zero.",
     );
-    expect(first.link).toBe(`${SITE}/log/2026/#log-2026-12-22-3`);
+    expect(first.link).toBe(`${SITE}/log/2026/#log-2026-12-24-2`);
     expect(first.guid["#text"]).toBe(first.link);
     expect(first.guid["@isPermaLink"]).toBe("true");
     expect(first.pubDate).toMatch(RFC822);
-    expect(first.pubDate).toContain("22 Dec 2026");
+    expect(first.pubDate).toContain("24 Dec 2026");
     expect(last.link).toBe(`${SITE}/log/2026/#log-2026-12-20-1`);
-    expect(new Set(items.map((i) => i.link)).size).toBe(7);
+    expect(new Set(items.map((i) => i.link)).size).toBe(13);
   });
 });
