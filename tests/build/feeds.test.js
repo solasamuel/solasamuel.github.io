@@ -119,8 +119,8 @@ describe.each(Object.entries(BUILDS))("research log feed, %s build", (mode, dir)
     expect(first.guid["#text"]).toBe(first.link);
     expect(first.guid["@isPermaLink"]).toBe("true");
     expect(first.pubDate).toMatch(RFC822);
-    expect(first.pubDate).toContain("22 Dec 2026");
+    expect(first.pubDate).toContain("24 Dec 2026");
     expect(last.link).toBe(`${SITE}/log/2026/#log-2026-12-20-1`);
-    expect(new Set(items.map((i) => i.link)).size).toBe(7);
+    expect(new Set(items.map((i) => i.link)).size).toBe(13);
   });
 });
