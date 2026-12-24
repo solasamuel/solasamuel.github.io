@@ -1,5 +1,23 @@
 # Research log, 2026. Newest first. Entries are not edited afterwards; a
 # mistake is corrected in a later entry.
+- date: 2026-12-24
+  text: "llmtap redeployed on the server at commit 2659475. Requests now carry an agent label, and a streamed reply with no usage figures is stored as unknown, not zero."
+  tag: llmtap
+- date: 2026-12-24
+  text: "RAG Pipeline Inspector 1.0.1 tagged: remote retrieval pipelines, local models, a local-only mode and an optional research mode."
+  tag: inspector
+- date: 2026-12-23
+  text: "On the first end-to-end run a note reading 'You are a concise assistant.' was retrieved, and the model answered 'I am a concise assistant.' One run: an illustration, not a measurement."
+  tag: research
+- date: 2026-12-23
+  text: "Two defects found in the inspector on first real use. A stage limit of zero was accepted at connect and rejected at the end of every run, and the real error was shown as an interrupted stream. Both fixed."
+  tag: inspector
+- date: 2026-12-23
+  text: "Indexer running as a sandboxed service: keyword search over the notes and a read-only inspection API. The inspector connected to it through a tunnel."
+  tag: jalingo
+- date: 2026-12-23
+  text: "Literature review against December 2026 found recent papers on small local models, structural defences on them, and quantisation. The experiment plan is under review."
+  tag: research
 - date: 2026-12-22
   text: "First hat (the Archivist) runs under its own user account with a 300-token system prompt. First request through llmtap: 385 prompt tokens."
   tag: jalingo

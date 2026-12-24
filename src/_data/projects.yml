@@ -8,24 +8,26 @@
 instruments:
   - id: rag-pipeline-inspector
     name: RAG Pipeline Inspector
-    status: MIT · release 0.1.0
+    status: MIT · version 1.0.1
     does: >-
       Shows what a RAG pipeline retrieved, the exact prompt built, and which
-      chunk each sentence of the answer came from. About 17,000 lines, 177 test
-      cases; searches 10,000 vectors of 1,024 dimensions in 15 ms at the 95th
-      percentile.
+      chunk each sentence of the answer came from. Connects to vector stores or
+      to a remote retrieval pipeline, and generates with a hosted or a local
+      model. About 17,000 lines, 346 test cases; searches 10,000 vectors of
+      1,024 dimensions in 15 ms at the 95th percentile.
     decision: >-
       Retrieved text is treated as untrusted. Injection content is displayed
       and never acted on, and the tool listens on the local machine only by
-      default. Accessibility is checked to WCAG 2.2 AAA.
+      default. A local-only mode refuses every public endpoint. Accessibility
+      is checked to WCAG 2.2 AAA.
     stack: TypeScript · React · Hono · Vitest · Playwright
     link:
       label: github.com/solasamuel/rag-pipeline-inspector
       url: https://github.com/solasamuel/rag-pipeline-inspector
     # Add " doi:<DOI>" to the end once it is issued.
-    cite: Samuel, S. RAG Pipeline Inspector, version 0.1.0.
+    cite: Samuel, S. RAG Pipeline Inspector, version 1.0.1.
     home:
-      meta: TypeScript · MIT · 0.1.0
+      meta: TypeScript · MIT · 1.0.1
       summary: >-
         Shows what a RAG pipeline retrieved, the exact prompt built, and which
         chunk each sentence of the answer came from.
