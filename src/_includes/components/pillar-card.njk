@@ -1,9 +1,14 @@
-{#- One pillar of the work, linking to its writing page. -#}
-{% macro pillarCard(pillar) %}
+{#- One pillar of the work, linking to its writing page, or, while nothing is
+    published in it (`written` is false), to where its work can be seen. -#}
+{% macro pillarCard(pillar, written) %}
 <article class="pillar-card">
 <p class="pillar-card__num label">{{ pillar.num }}</p>
 <h3>{{ pillar.name }}</h3>
 <p class="pillar-card__summary">{{ pillar.summary }}</p>
+{%- if written %}
 <a class="pillar-card__link" href="/writing/{{ pillar.key }}/">Writing in this pillar<span class="vh">: {{ pillar.short }}</span> →</a>
+{%- else %}
+<a class="pillar-card__link" href="{{ pillar.elsewhere.url }}">{{ pillar.elsewhere.label }} →</a>
+{%- endif %}
 </article>
 {% endmacro %}

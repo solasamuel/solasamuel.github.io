@@ -9,6 +9,8 @@ search: true
 <main id="main" class="wrap page">
 <h1 class="title">Writing</h1>
 <p class="page-intro">Benchmarks, engineering notes and research results, newest first. Each piece states what it shows and what it does not.</p>
+{#- With nothing published there is nothing to filter or search. #}
+{%- if all.length %}
 <div class="writing-tools">
 <nav class="filters" aria-label="Filter by pillar">
 <a class="filter" href="/writing/"{% if not filterKey %} aria-current="page"{% endif %}><span class="filter__label">All</span>
@@ -18,14 +20,11 @@ search: true
 <span class="filter__count">{{ (all | newestFirst(p.key)).length }}</span></a>
 {%- endfor %}
 </nav>
-{%- if all.length %}
 <form class="search" role="search" data-search{% if filterKey %} data-search-pillar="{{ filterKey }}" data-search-pillar-name="{{ (site.pillars | findBy("key", filterKey)).short }}"{% endif %}>
 <label class="label" for="search-q">Search writing</label>
 <input class="search__input" id="search-q" type="search" placeholder="e.g. redaction" autocomplete="off">
 </form>
-{%- endif %}
 </div>
-{%- if all.length %}
 <p class="search__status" role="status" data-search-status></p>
 <ol class="post-list" data-search-results hidden></ol>
 {%- endif %}
@@ -35,7 +34,7 @@ search: true
 {%- for post in shown %}{{ postItem(post, site.pillars) }}{% endfor %}
 </ol>
 {%- else %}
-{{ emptyState("Nothing published in this pillar yet." if filterKey else "No pieces published yet.", "Pieces will be listed here, newest first.") }}
+{{ emptyState("Nothing published in this pillar yet." if filterKey else "No pieces published yet.", "Pieces will be listed here, newest first.", true) }}
 {%- endif %}
 </div>
 <p class="list-count">{{ shown.length | plural("piece", "pieces") }} · <a class="target target--flush" href="/feed.xml">RSS feed</a></p>

@@ -23,7 +23,7 @@ permalink: /work/
 {%- endmacro -%}
 <main id="main" class="wrap page">
 <h1 class="title">Work</h1>
-<p class="page-intro page-intro--wide">Open tools and contributions. In each, the model's instruction is treated as a soft control, and a parser, a type or a gate as the real one.</p>
+<p class="page-intro page-intro--wide">Open tools and contributions. Wherever a language model is involved, its instruction is treated as a soft control, and a parser, a type or a gate as the real one.</p>
 <h2 class="section-title">Research instruments</h2>
 <div class="instruments-full">
 {%- for p in projects.instruments %}
@@ -43,10 +43,12 @@ permalink: /work/
 </div>
 </div>
 <p class="instrument__foot"><span class="instrument__stack">{{ p.stack }}</span> <a class="target" href="{{ p.link.url }}">{{ p.link.label }}</a></p>
+{%- if p.cite %}
 <section class="cite-box" aria-label="Cite {{ p.name }}">
 <div class="label">Cite this</div>
 <p>{{ p.cite }}</p>
 </section>
+{%- endif %}
 </article>
 {%- endfor %}
 </div>

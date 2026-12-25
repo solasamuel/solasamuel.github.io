@@ -1,7 +1,8 @@
-{#- Shown in place of a list that has nothing in it yet. -#}
-{% macro emptyState(title, note) %}
+{#- Shown in place of a list that has nothing in it yet. With `elsewhere`,
+    the note also points to the log and the Work page. -#}
+{% macro emptyState(title, note, elsewhere) %}
 <div class="empty-state">
 <p class="empty-state__title">{{ title }}</p>
-<p class="empty-state__note">{{ note }}</p>
+<p class="empty-state__note">{{ note }}{% if elsewhere %} Until then, the <a href="/log/">research log</a> is the dated record of the work and the <a href="/work/">Work page</a> describes the tools.{% endif %}</p>
 </div>
 {% endmacro %}

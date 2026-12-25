@@ -1,7 +1,8 @@
 # Projects for the Work page and Home, copied from the design. Grouped as
 # instruments, other open-source projects, and contributions. `home` holds the
-# shorter wording Home uses; `also` places a project in Home's "Also built"
-# list, in `order`. `links` replaces `link` where a project has several.
+# shorter wording Home uses; `also` places a project in Home's "Other
+# open-source projects" list, in `order` (contributions that were not merged
+# are on the Work page only). `links` replaces `link` where a project has several.
 # Unknown links are placeholders listed in PLACEHOLDERS.md. Contributions that
 # were not merged say so.
 
@@ -34,7 +35,8 @@ instruments:
 
   - id: llmtap
     name: llmtap
-    status: Release pending
+    # In use since the research log's entry of 21 Dec 2026.
+    status: In use on my own server since 21 Dec 2026 · first release pending
     does: >-
       Records LLM traffic through a local proxy, replays it against changed
       prompts or models, and uses a judge as a regression gate for CI.
@@ -46,9 +48,9 @@ instruments:
     link:
       label: github.com/solasamuel/llmtap
       url: https://github.com/solasamuel/llmtap
-    cite: Citation available on release.
+    # No `cite` until it is released: the Work page then shows no citation box.
     home:
-      meta: Go · release pending
+      meta: Go · in use, release pending
       summary: >-
         Records LLM traffic, replays it against changed prompts or models, and
         uses a judge as a regression gate for CI.
@@ -109,6 +111,12 @@ other:
         url: https://github.com/solasamuel/gitbrief
       - label: github.com/solasamuel/debugbuddy
         url: https://github.com/solasamuel/debugbuddy
+    also:
+      order: 4
+      summary: >-
+        A pull-request explainer and a DevTools error explainer. Large diffs
+        are segmented so file-level context survives.
+      meta: TypeScript
 
 contributions:
   - id: n8n-anthropic-node
@@ -122,10 +130,6 @@ contributions:
     link:
       label: "Pull request #29270"
       url: https://github.com/n8n-io/n8n/pull/29270
-    also:
-      order: 4
-      summary: "Proposed a fix for a regression affecting adaptive thinking (pull request #29270, not merged)."
-      meta: Pull request
 
   - id: hono-middleware
     name: Hono middleware
@@ -135,9 +139,3 @@ contributions:
     link:
       label: "Pull request #1888"
       url: https://github.com/honojs/middleware/pull/1888
-    also:
-      order: 5
-      summary: >-
-        Proposed Stripe webhook signature verification for edge runtimes via
-        Web Crypto (pull request #1888, not merged).
-      meta: Pull request

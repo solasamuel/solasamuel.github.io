@@ -8,11 +8,12 @@ import { GENERIC_PATTERNS, privateTerms } from "../support/forbidden-terms.js";
 import { filesWith, text } from "../support/html.js";
 import { BUILDS, SEARCH_PAGES, listFiles } from "./paths.js";
 
+// Pages with the most to show come first: the tools, then the research.
 const NAV = [
-  ["Writing", "/writing/"],
-  ["Research log", "/log/"],
-  ["Research", "/research/"],
   ["Work", "/work/"],
+  ["Research", "/research/"],
+  ["Research log", "/log/"],
+  ["Writing", "/writing/"],
   ["Talks", "/talks/"],
   ["About", "/about/"],
 ];

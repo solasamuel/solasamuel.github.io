@@ -19,15 +19,16 @@ links:
     label: linkedin.com/in/sola-samuel-15a12918a
 
 nav:
-  - { label: Writing, url: /writing/ }
-  - { label: Research log, url: /log/ }
-  - { label: Research, url: /research/ }
   - { label: Work, url: /work/ }
+  - { label: Research, url: /research/ }
+  - { label: Research log, url: /log/ }
+  - { label: Writing, url: /writing/ }
   - { label: Talks, url: /talks/ }
   - { label: About, url: /about/ }
 
 # The three pillars, in order. `key` is the post front-matter value and the
-# address /writing/<key>/.
+# address /writing/<key>/. Until a pillar has a published piece, its card on
+# Home links to `elsewhere`, where its work can be seen.
 pillars:
   - key: security
     num: "01"
@@ -35,8 +36,9 @@ pillars:
     short: Agent security
     summary: >-
       Indirect prompt injection and data exfiltration in assistants that read
-      private data. Repeated trials, confidence intervals, null results
-      published.
+      private data. Three experiments planned for 2027, with repeated trials,
+      confidence intervals and null results published.
+    elsewhere: { label: Research programme, url: /research/ }
   - key: instruments
     num: "02"
     name: Instruments
@@ -44,6 +46,7 @@ pillars:
     summary: >-
       The open tools I build to test LLM systems: what was retrieved, what was
       sent, what came back, and whether a change made it worse.
+    elsewhere: { label: The tools, url: /work/ }
   - key: private-ai
     num: "03"
     name: Private AI under real constraints
@@ -51,3 +54,4 @@ pillars:
     summary: >-
       JALINGO, a private multi-agent assistant on a damaged 2016 laptop with
       8 GB of memory and no discrete GPU, with honest benchmarks.
+    elsewhere: { label: Research log, url: /log/ }

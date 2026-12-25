@@ -38,8 +38,9 @@ describe.each(Object.entries(BUILDS))("writing pages, %s build", (mode, dir) => 
       );
     });
 
-    it("filters with plain links, marking this page as current, with real counts", () => {
-      const expected = FILTERS.map(([l, href]) => ({
+    // With nothing published there is nothing to filter, so no row of zeros.
+    it("filters with plain links, marking this page as current, with real counts, once anything is published", () => {
+      const expected = !dev ? [] : FILTERS.map(([l, href]) => ({
         label: l,
         count: dev && (l === "All" || l === "Private AI") ? "1" : "0",
         href,
@@ -63,11 +64,13 @@ describe.each(Object.entries(BUILDS))("writing pages, %s build", (mode, dir) => 
       if (!listed) {
         expect(items).toHaveLength(0);
         const empty = main.querySelector(".empty-state");
+        const where = "Until then, the research log is the dated record of the work and the Work page describes the tools.";
         expect(text(empty)).toBe(
           label === "All"
-            ? "No pieces published yet. Pieces will be listed here, newest first."
-            : "Nothing published in this pillar yet. Pieces will be listed here, newest first.",
+            ? `No pieces published yet. Pieces will be listed here, newest first. ${where}`
+            : `Nothing published in this pillar yet. Pieces will be listed here, newest first. ${where}`,
         );
+        expect(empty.querySelectorAll("a").map((a) => a.getAttribute("href"))).toEqual(["/log/", "/work/"]);
         expect(text(main.querySelector(".list-count"))).toBe("0 pieces · RSS feed");
         return;
       }
