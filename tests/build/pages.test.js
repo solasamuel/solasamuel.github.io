@@ -78,6 +78,21 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
       for (const e of experiments) expect(text(e.querySelector(".status"))).toBe("○planned");
     });
 
+    it("says where the programme stands, with a date, and links the log", () => {
+      const status = main.querySelector("p.research-status");
+      expect(text(status)).toBe(
+        "Status, 25 Dec 2026: the programme and its three experiments were written down on 20 Dec 2026. No experiment has started, so there are no results yet. The instruments and the test target are being built; the research log records progress.",
+      );
+      expect(status.querySelector("time").getAttribute("datetime")).toBe("2026-12-25");
+      expect(status.querySelector("a").getAttribute("href")).toBe("/log/");
+    });
+
+    it("says once, not three times, that a planned experiment has nothing published", () => {
+      const outputs = main.querySelectorAll("article.experiment .experiment__outputs").map(text);
+      expect(outputs).toEqual(Array(3).fill("Preprint, data and code will be linked here on publication."));
+      expect(text(main)).not.toContain("not yet published");
+    });
+
     it("links each instrument to its entry on the Work page", () => {
       const hrefs = main.querySelectorAll("p.instruments-note a").map((a) => a.getAttribute("href"));
       expect(hrefs).toEqual(["/work/#rag-pipeline-inspector", "/work/#llmtap"]);
@@ -89,7 +104,7 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
 
     it("has the design's introduction and sections", () => {
       expect(text(main.querySelector(".page-intro"))).toBe(
-        "Open tools and contributions. In each, the model's instruction is treated as a soft control, and a parser, a type or a gate as the real one.",
+        "Open tools and contributions. Wherever a language model is involved, its instruction is treated as a soft control, and a parser, a type or a gate as the real one.",
       );
       expect(main.querySelectorAll("h2").map(text)).toEqual([
         "Research instruments",
@@ -131,10 +146,19 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
         expect(text(card.querySelector(".instrument__stack"))).toBe(p.stack);
         const link = card.querySelector(".instrument__foot a");
         expect([text(link), link.getAttribute("href")]).toEqual([p.link.label, p.link.url]);
+        // An instrument with nothing to cite yet has no citation box.
         const cite = card.querySelector('section[aria-label^="Cite"]');
+        if (!p.cite) return expect(cite).toBeNull();
         expect(text(cite.querySelector(".label"))).toBe("Cite this");
         expect(text(cite.querySelector("p"))).toBe(p.cite);
       });
+    });
+
+    it("says llmtap is in use, from the log's dates, and offers no citation before its release", () => {
+      const card = main.querySelector("#llmtap");
+      expect(text(card.querySelector(".instrument__status"))).toBe("In use on my own server since 21 Dec 2026 · first release pending");
+      expect(card.querySelector('section[aria-label^="Cite"]')).toBeNull();
+      expect(text(main)).not.toContain("Citation available on release");
     });
 
     it.each([
