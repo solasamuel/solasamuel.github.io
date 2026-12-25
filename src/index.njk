@@ -10,14 +10,14 @@ layout: layouts/base.njk
 <main id="main" class="wrap home">
 <section class="intro" aria-label="Introduction">
 <h1 class="display">I measure how AI assistants that read your private data can be turned against you, and I build the open tools to test it.</h1>
-<p class="lead">Software engineer by trade. I build scientific and decision-support software for a living, and I bring the same habits to AI security: state the method, show the numbers, publish what failed.</p>
-<p class="intro-byline">{{ site.byline }} · <a href="/about/">About and contact</a></p>
+<p class="lead">Full-stack engineer since 2021. For a living I build decision-support tools, geospatial platforms and scientific models, and I bring the same habits to AI security: state the method, show the numbers, publish what failed.</p>
+<p class="intro-byline">{{ site.byline }} · <a href="/work/">Open-source work</a> · <a href="/about/">About and contact</a></p>
 </section>
 
 <section aria-labelledby="pillars-h">
 <h2 id="pillars-h" class="label section-label">What I work on</h2>
 <div class="pillar-row">
-{%- for pillar in site.pillars %}{{ pillarCard(pillar) }}{% endfor %}
+{%- for pillar in site.pillars %}{{ pillarCard(pillar, (posts | newestFirst(pillar.key)).length) }}{% endfor %}
 </div>
 </section>
 
@@ -36,6 +36,10 @@ layout: layouts/base.njk
 {%- endif %}
 
 <div class="home-pair">
+<section class="home-pair__item instruments" aria-labelledby="instruments-h">
+<h2 id="instruments-h" class="label">Research instruments</h2>
+{%- for project in projects.instruments %}{{ workCard(project) }}{% endfor %}
+</section>
 <section class="home-pair__item" aria-labelledby="log-h">
 <h2 id="log-h" class="label section-label">Research log</h2>
 <ol class="log-list">
@@ -43,18 +47,15 @@ layout: layouts/base.njk
 </ol>
 <p class="more more--ruled"><a href="/log/">Full log →</a></p>
 </section>
-<section class="home-pair__item instruments" aria-labelledby="instruments-h">
-<h2 id="instruments-h" class="label">Research instruments</h2>
-{%- for project in projects.instruments %}{{ workCard(project) }}{% endfor %}
-</section>
 </div>
 
 <section aria-labelledby="also-h">
-<h2 id="also-h" class="label section-label">Also built</h2>
+<h2 id="also-h" class="label section-label">Other open-source projects</h2>
 <ul class="also-list">
 {%- for project in projects | alsoBuilt %}{{ alsoRow(project) }}{% endfor %}
 </ul>
-<p class="also-note">One idea runs through all of it: the model's instruction is a soft control, and a parser, a type or a gate is the real one.</p>
+<p class="more"><a href="/work/">All work and contributions →</a></p>
+<p class="also-note">One idea runs through the LLM tools: the model's instruction is a soft control, and a parser, a type or a gate is the real one.</p>
 </section>
 
 {{ contactStrip(site) }}

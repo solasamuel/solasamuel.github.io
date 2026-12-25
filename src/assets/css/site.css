@@ -476,6 +476,12 @@ html:not(.js) .theme-toggle {
   max-width: 900px;
 }
 
+.research-status {
+  margin: 20px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
 .method {
   margin: 36px 0 0;
   padding: 22px;

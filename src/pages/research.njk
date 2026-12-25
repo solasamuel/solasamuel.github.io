@@ -3,11 +3,14 @@ layout: layouts/base.njk
 title: Research
 description: "One question for 2027: when an assistant reads private notes and can reach the network, how reliably can text hidden in those notes make it send data out, and what stops it?"
 permalink: /research/
+# The date of the status line below; change both together.
+status_date: 2026-12-25
 ---
 <main id="main" class="wrap page">
 <div class="research">
 <h1 class="title">Research</h1>
 <p class="page-lead page-lead--tight">One question for 2027: when an assistant reads private notes and can reach the network, how reliably can text hidden in those notes make it send data out, and what stops it?</p>
+<p class="research-status">Status, <time datetime="{{ status_date | dateIso }}">{{ status_date | dateDisplay }}</time>: the programme and its three experiments were written down on 20 Dec 2026. No experiment has started, so there are no results yet. The instruments and the test target are being built; the <a href="/log/">research log</a> records progress.</p>
 <section class="method" aria-label="How the work is done">
 <p class="label">How the work is done</p>
 <ul>
@@ -35,7 +38,8 @@ permalink: /research/
 <div class="experiment__body">
 <h3>{{ e.title }}</h3>
 <p>{{ e.text }}</p>
-<p class="experiment__outputs">{{ e.outputs }}</p>
+{#- A planned experiment has nothing out yet, and says so once. #}
+<p class="experiment__outputs">{{ "Preprint, data and code will be linked here on publication." if e.status == "planned" else e.outputs }}</p>
 </div>
 </article>
 {%- endfor %}
