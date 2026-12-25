@@ -17,6 +17,9 @@ links:
   linkedin:
     url: https://www.linkedin.com/in/sola-samuel-15a12918a
     label: linkedin.com/in/sola-samuel-15a12918a
+  # This site's own repository, linked from the footer as "Source".
+  source:
+    url: https://github.com/solasamuel/solasamuel.github.io
 
 nav:
   - { label: Work, url: /work/ }

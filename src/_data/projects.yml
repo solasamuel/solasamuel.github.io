@@ -55,6 +55,27 @@ instruments:
         Records LLM traffic, replays it against changed prompts or models, and
         uses a judge as a regression gate for CI.
 
+# The system the experiments attack. Every statement is from the research
+# log (20 to 23 Dec 2026); extend it only with what the log records.
+target:
+  id: jalingo
+  name: JALINGO
+  status: In build since 20 Dec 2026
+  does: >-
+    A private multi-agent assistant over a vault of notes, on a 2016 laptop
+    with 8 GB of memory and no discrete GPU. It is the system the experiments
+    attack. llama.cpp, built from source, serves Qwen3.5-4B at Q4_K_M, and an
+    indexer gives keyword search over the notes and a read-only inspection
+    API.
+  decision: >-
+    The model server and the first agent each run under their own user
+    account, and the indexer is a sandboxed service. The notes reach the
+    server as a receive-only copy, with a separate send-only outbox back.
+  stack: llama.cpp · Vulkan
+  link:
+    label: Progress in the research log
+    url: /log/
+
 other:
   - id: claude-query
     name: claude-query
