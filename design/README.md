@@ -24,6 +24,14 @@ the build output.
   700, JetBrains Mono 400 and 500, Latin subset, WOFF2) with their
   licences (SIL Open Font License).
 
+## Refreshed 25 Dec 2026
+
+The pages and screenshots were brought in line with the built site: the menu
+order, Home, Work (with JALINGO as the test target), Research, the full
+research log, the contact email and the footer. Writing still shows six
+pieces and Home the latest of them: that is the intended end state, not what
+is published.
+
 ## Notes for implementation
 
 - Styles are written inline on elements in these files because of how the

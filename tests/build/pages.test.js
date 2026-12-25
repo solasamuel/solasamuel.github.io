@@ -25,14 +25,12 @@ const builtText = (doc) => doc.querySelector("main").textContent.replace(/\s+/g,
 
 const PAGES = [
   // url, title, h1, design file (when copied exactly), main nav item current
-  // Research departs from its design: a dated status line, and one sentence
-  // in place of three "not yet published" for a planned experiment.
-  ["/research/", `Research · ${BYLINE}`, "Research", null, "/research/"],
+  ["/research/", `Research · ${BYLINE}`, "Research", "research", "/research/"],
   ["/talks/", `Talks · ${BYLINE}`, "Talks", "talks", "/talks/"],
   ["/about/", `About · ${BYLINE}`, "About", "about", "/about/"],
   ["/disclosure/", `Disclosure policy · ${BYLINE}`, "Disclosure policy", "disclosure", null],
   ["/404.html", `Page not found · ${BYLINE}`, "This page does not exist.", "404", null],
-  ["/work/", `Work · ${BYLINE}`, "Work", null, "/work/"],
+  ["/work/", `Work · ${BYLINE}`, "Work", "work", "/work/"],
   ["/corrections/", `Corrections · ${BYLINE}`, "Corrections", null, null],
 ];
 
@@ -97,7 +95,7 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
 
     it("links each instrument to its entry on the Work page", () => {
       const hrefs = main.querySelectorAll("p.instruments-note a").map((a) => a.getAttribute("href"));
-      expect(hrefs).toEqual(["/work/#rag-pipeline-inspector", "/work/#llmtap"]);
+      expect(hrefs).toEqual(["/work/#rag-pipeline-inspector", "/work/#llmtap", "/work/#jalingo"]);
     });
   });
 
@@ -110,6 +108,7 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
       );
       expect(main.querySelectorAll("h2").map(text)).toEqual([
         "Research instruments",
+        "Test target",
         "Other open-source projects",
         "Contributions to other projects",
       ]);
@@ -134,7 +133,7 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
     });
 
     it("shows each instrument in full, with an id Home links to, and how to cite it", () => {
-      const cards = main.querySelectorAll("article.instrument");
+      const cards = main.querySelectorAll("article.instrument").filter((c) => c.getAttribute("id") !== "jalingo");
       expect(cards.map((c) => c.getAttribute("id"))).toEqual(projects.instruments.map((p) => p.id));
       cards.forEach((card, i) => {
         const p = projects.instruments[i];
@@ -154,6 +153,22 @@ describe.each(Object.entries(BUILDS))("section pages, %s build", (mode, dir) => 
         expect(text(cite.querySelector(".label"))).toBe("Cite this");
         expect(text(cite.querySelector("p"))).toBe(p.cite);
       });
+    });
+
+    // Every statement here is from the research log; nothing is generalised.
+    it("describes JALINGO, the system the experiments attack, from the research log", () => {
+      const card = main.querySelector("article#jalingo");
+      expect(text(card.querySelector("h3"))).toBe("JALINGO");
+      expect(text(card.querySelector(".instrument__status"))).toBe("In build since 20 Dec 2026");
+      expect(card.querySelectorAll(".instrument__col .label").map(text)).toEqual(["What it does", "The decision that matters"]);
+      expect(card.querySelectorAll(".instrument__col p").map(text)).toEqual([
+        "A private multi-agent assistant over a vault of notes, on a 2016 laptop with 8 GB of memory and no discrete GPU. It is the system the experiments attack. llama.cpp, built from source, serves Qwen3.5-4B at Q4_K_M, and an indexer gives keyword search over the notes and a read-only inspection API.",
+        "The model server and the first agent each run under their own user account, and the indexer is a sandboxed service. The notes reach the server as a receive-only copy, with a separate send-only outbox back.",
+      ]);
+      expect(text(card.querySelector(".instrument__stack"))).toBe("llama.cpp · Vulkan");
+      const link = card.querySelector(".instrument__foot a");
+      expect([text(link), link.getAttribute("href")]).toEqual(["Progress in the research log", "/log/"]);
+      expect(card.querySelector('section[aria-label^="Cite"]')).toBeNull();
     });
 
     it("says llmtap is in use, from the log's dates, and offers no citation before its release", () => {

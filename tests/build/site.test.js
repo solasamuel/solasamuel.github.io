@@ -68,6 +68,7 @@ describe.each(Object.entries(BUILDS))("%s build", (mode, dir) => {
         ["RSS", "/feed.xml"],
         ["Disclosure policy", "/disclosure/"],
         ["Corrections", "/corrections/"],
+        ["Source", "https://github.com/solasamuel/solasamuel.github.io"],
         ["GitHub", GITHUB],
         ["LinkedIn", LINKEDIN],
       ]);

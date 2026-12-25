@@ -21,12 +21,7 @@ permalink: /work/
 </p>
 </li>
 {%- endmacro -%}
-<main id="main" class="wrap page">
-<h1 class="title">Work</h1>
-<p class="page-intro page-intro--wide">Open tools and contributions. Wherever a language model is involved, its instruction is treated as a soft control, and a parser, a type or a gate as the real one.</p>
-<h2 class="section-title">Research instruments</h2>
-<div class="instruments-full">
-{%- for p in projects.instruments %}
+{%- macro instrument(p) %}
 <article class="instrument" id="{{ p.id }}">
 <div class="instrument__head">
 <h3>{{ p.name }}</h3>
@@ -50,7 +45,17 @@ permalink: /work/
 </section>
 {%- endif %}
 </article>
-{%- endfor %}
+{%- endmacro -%}
+<main id="main" class="wrap page">
+<h1 class="title">Work</h1>
+<p class="page-intro page-intro--wide">Open tools and contributions. Wherever a language model is involved, its instruction is treated as a soft control, and a parser, a type or a gate as the real one.</p>
+<h2 class="section-title">Research instruments</h2>
+<div class="instruments-full">
+{%- for p in projects.instruments %}{{ instrument(p) }}{% endfor %}
+</div>
+<h2 class="section-title">Test target</h2>
+<div class="instruments-full">
+{{ instrument(projects.target) }}
 </div>
 <h2 class="section-title" id="other-h">Other open-source projects</h2>
 <ul class="project-list" aria-labelledby="other-h">
