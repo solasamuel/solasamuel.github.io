@@ -79,7 +79,7 @@ describe.each(Object.entries(BUILDS))("home page, %s build", (_mode, dir) => {
   it("lists the two research instruments", () => {
     const items = section("instruments-h").querySelectorAll(".work-card");
     expect(items.map((i) => [text(i.querySelector("h3")), text(i.querySelector(".work-card__meta"))])).toEqual([
-      ["RAG Pipeline Inspector", "TypeScript · MIT · 1.0.1 · 346 test cases"],
+      ["RAG Pipeline Inspector", "TypeScript · MIT · 1.0.1"],
       ["llmtap", "Go · in use, release pending"],
     ]);
   });
