@@ -25,14 +25,12 @@ const builtText = (doc) => doc.querySelector("main").textContent.replace(/\s+/g,
 
 const PAGES = [
   // url, title, h1, design file (when copied exactly), main nav item current
-  // Research departs from its design: a dated status line, and one sentence
-  // in place of three "not yet published" for a planned experiment.
-  ["/research/", `Research · ${BYLINE}`, "Research", null, "/research/"],
+  ["/research/", `Research · ${BYLINE}`, "Research", "research", "/research/"],
   ["/talks/", `Talks · ${BYLINE}`, "Talks", "talks", "/talks/"],
   ["/about/", `About · ${BYLINE}`, "About", "about", "/about/"],
   ["/disclosure/", `Disclosure policy · ${BYLINE}`, "Disclosure policy", "disclosure", null],
   ["/404.html", `Page not found · ${BYLINE}`, "This page does not exist.", "404", null],
-  ["/work/", `Work · ${BYLINE}`, "Work", null, "/work/"],
+  ["/work/", `Work · ${BYLINE}`, "Work", "work", "/work/"],
   ["/corrections/", `Corrections · ${BYLINE}`, "Corrections", null, null],
 ];
 
