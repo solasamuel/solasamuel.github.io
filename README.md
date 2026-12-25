@@ -182,29 +182,34 @@ or no longer matches it (other builds warn and use the site card). A card is
 published only with its post, so a draft's card never goes out. Posts print on white with navigation left out and link
 addresses written out, whichever theme is in use.
 
-## Where the site departs from the design
+## The design and the site
 
-`design/` is the visual reference. The site follows it except where a change
-was made so that a reader who wants to see the engineering finds it as fast as
-a reader who wants the research:
+`design/` is the visual reference, refreshed on 25 Dec 2026 to match the site:
+the menu order (pages with the most to show first), Home's lead and its
+"Other open-source projects" list, the dated status line on Research, JALINGO
+on Work as the test target, and the Source link in the footer. The tests
+compare Work, Research, Talks, About, Disclosure and the 404 page with their
+design pages word for word.
 
-- The menu runs Work, Research, Research log, Writing, Talks, About: pages
-  with the most to show come first.
-- Home's lead says how long and what kind of engineering, in About's words,
-  and the byline row links to Work. The instruments come before the log. The
-  list under them is headed "Other open-source projects" and leaves the
-  contributions that were not merged to the Work page.
+The design shows the intended end state, so the site differs from it where
+that state has not been reached:
+
+- The design's Writing page lists six pieces and Home shows the latest. The
+  site lists what is published. With nothing published, Writing shows no
+  filter row and points to the log and to Work.
 - A pillar card links to its writing once the pillar has a published piece;
   until then it links to `elsewhere` in `src/_data/site.yml`.
-- With nothing published, Writing shows no filter row and points to the log
-  and to Work.
-- Work's introduction limits its claim to the tools that involve a language
-  model. An instrument with no `cite` in `src/_data/projects.yml` has no
-  citation box.
-- Research has a dated status line. Its text and `status_date` are in
+
+Things to keep in step by hand:
+
+- Research's status line and its `status_date` are in
   `src/pages/research.njk`: update both when an experiment starts or
   finishes. A planned experiment says once that nothing is published yet;
   `outputs` in `src/_data/research.yml` is shown from "running" onwards.
+- JALINGO's entry in `src/_data/projects.yml` (`target`) says only what the
+  research log records.
+- An instrument with no `cite` in `src/_data/projects.yml` has no citation
+  box.
 
 ## Deploying
 
