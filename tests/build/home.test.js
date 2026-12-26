@@ -12,7 +12,7 @@ describe.each(Object.entries(BUILDS))("home page, %s build", (_mode, dir) => {
 
   it("states what the site is about, and that its author is a working engineer", () => {
     expect(text(doc.querySelector("h1"))).toBe(
-      "I measure how AI assistants that read your private data can be turned against you, and I build the open tools to test it.",
+      "I study how AI assistants that read your private data can be turned against you, and I build the open tools to test it.",
     );
     expect(text(doc.querySelector(".lead"))).toBe(
       "Full-stack engineer since 2021. For a living I build decision-support tools, geospatial platforms and scientific models, and I bring the same habits to AI security: state the method, show the numbers, publish what failed.",
